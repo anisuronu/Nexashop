@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { money } from "../../../../lib/catalogue";
+import { allocatedRefund } from "../../../../lib/promotions";
 import { canCancel, fulfilmentLabels, fulfilmentSteps } from "../../../../lib/orders";
 import { findOrder } from "../../../../lib/server/orders/queries";
 import { requireUser } from "../../../../lib/server/session";
@@ -40,7 +41,9 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         )}
         {pendingReturns.map((request) => {
           const item = order.items.find(({ sku }) => sku === request.sku);
-          const amount = item ? item.unitPrice * request.quantity : 0;
+          const net = item ? item.netPrice ?? item.unitPrice * item.quantity : 0;
+          const amount = item ? allocatedRefund(net, item.quantity, item.returnedQuantity + request.quantity)
+            - allocatedRefund(net, item.quantity, item.returnedQuantity) : 0;
           return (
             <section key={request.requestId} className="rounded-2xl border border-white/15 bg-[#222c1e] p-5">
               <h2 className="text-lg font-semibold">Review return</h2>

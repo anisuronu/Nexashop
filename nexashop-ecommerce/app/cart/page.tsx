@@ -3,7 +3,9 @@ import Link from "next/link";
 import { money } from "../../lib/catalogue";
 import { maxLineQuantity } from "../../lib/shopping";
 import { shoppingIdentity } from "../../lib/server/shopping/identity";
-import { cartView } from "../../lib/server/shopping/selection";
+import { readList } from "../../lib/server/shopping/store";
+import { priceCart } from "../../lib/server/orders/quote";
+import { setCartCoupon } from "../promotion-actions";
 import { ActionForm } from "../components/action-form";
 import { buttonClass, fieldClass } from "../components/form-styles";
 import { SiteHeader } from "../components/site-header";
@@ -13,7 +15,8 @@ import { changeCart } from "../shopping-actions";
 export const metadata: Metadata = { title: "Shopping cart · Nexashop" };
 
 export default async function CartPage() {
-  const { lines, subtotal } = await cartView(await shoppingIdentity());
+  const { cart, couponCode } = await readList(await shoppingIdentity());
+  const { lines, subtotal, discount, total, couponMessage } = await priceCart(cart, couponCode);
   const hasUnavailable = lines.some((line) => !line.available);
 
   return (
@@ -39,7 +42,9 @@ export default async function CartPage() {
                     {line.variant && <p className="break-words text-sm text-[#d3d7c7]">{line.variant.size} · {line.variant.color}</p>}
                     <p className="mt-1 text-sm text-[#d3d7c7]">Quantity {line.quantity}{line.price !== null && " · " + money(line.price) + " each"}</p>
                     {line.available && line.price !== null
-                      ? <p className="mt-2 font-semibold">{money(line.price * line.quantity)}</p>
+                      ? <p className="mt-2 font-semibold">{money(line.price * line.quantity - line.discount)}{line.discount > 0 && (
+                        <s className="ml-2 text-sm font-normal text-[#d3d7c7]">{money(line.price * line.quantity)}</s>
+                      )}</p>
                       : <p className="mt-2 text-sm text-[#ffc3ae]">{line.stock ? "Only " + line.stock + " left. Reduce the quantity or remove this item." : "This item is unavailable."}</p>}
                     <div className="mt-4 flex flex-wrap items-end gap-3">
                       {line.stock > 0 && (
@@ -65,7 +70,19 @@ export default async function CartPage() {
             </ul>
             <aside className="self-start rounded-2xl border border-white/15 bg-[#222c1e] p-6" aria-label="Cart total">
               <h2 className="text-lg font-semibold">Cart subtotal</h2>
-              <p className="mt-3 text-3xl font-semibold text-[#e1ed9d]">{money(subtotal)}</p>
+              <p className="mt-3 text-xl font-semibold">{money(subtotal)}</p>
+              {discount && <p className="mt-2 text-sm text-[#e1ed9d]">{discount.name} · Save {money(discount.amount)}</p>}
+              <p className="mt-2 text-2xl font-semibold text-[#e1ed9d]">Total {money(total)}</p>
+              <div className="mt-5 border-t border-white/15 pt-4">
+                <ActionForm action={setCartCoupon} label="Apply coupon" secondary>
+                  <label className="text-sm">Coupon code<input name="code" className={fieldClass} required maxLength={32} defaultValue={couponCode} /></label>
+                </ActionForm>
+                {couponMessage && <p className="mt-2 text-sm text-[#ffc3ae]">{couponMessage}</p>}
+                {couponCode && <div className="mt-3"><ActionForm action={setCartCoupon} label="Remove coupon" secondary>
+                  <input name="operation" type="hidden" value="remove" />
+                </ActionForm></div>}
+                <p className="mt-3 text-sm text-[#d3d7c7]">The single offer with the highest savings applies.</p>
+              </div>
               {hasUnavailable && <p className="mt-3 text-sm text-[#d3d7c7]">Subtotal includes items available in the requested quantities.</p>}
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 {!hasUnavailable && <Link href="/checkout" className={buttonClass}>Checkout</Link>}

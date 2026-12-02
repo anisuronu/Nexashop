@@ -17,3 +17,5 @@ Order placement reduces sellable inventory and writes one movement per SKU in th
 Campaigns store scheduled publication dates, banner references and ordered product IDs. Outfit rules store category and attribute criteria or curated product references. A shopping list can save sets of product IDs as outfits. Older lists without outfits are read as having an empty set.
 
 Sales reports read delivered orders and their historical purchase prices. They subtract approved return quantities and exclude delivery fees. The admin report uses the current catalogue category and looks up sellable stock separately from historical units.
+
+Coupons store scheduled validity, minimum merchandise subtotal and a transactional redemption count. Bundles store recipe quantities or product/category eligibility and per-order limits. New orders snapshot the selected promotion and each line's net payment amount. Returns refund the corresponding cumulative portion of that net amount in integer poisha. Older items fall back to the original unit price.

@@ -24,6 +24,7 @@ export function OrderDetails({ order }: { order: OrderDetailsData }) {
           <p className="mt-2 text-sm text-[#d3d7c7]">Cash on delivery · {paymentLabel(order.payment.status, order.total)}</p>
           <dl className="mt-3 grid gap-2 text-sm">
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(order.subtotal)}</dd></div>
+            {order.promotion && <div className="flex justify-between"><dt>{order.promotion.name}</dt><dd>−{money(order.promotion.amount)}</dd></div>}
             <div className="flex justify-between"><dt>Delivery fee</dt><dd>{money(order.shippingFee)}</dd></div>
             <div className="flex justify-between border-t border-white/15 pt-2 font-semibold"><dt>Order total</dt><dd>{money(order.total)}</dd></div>
             {order.payment.refundedAmount > 0 && (
@@ -42,7 +43,7 @@ export function OrderDetails({ order }: { order: OrderDetailsData }) {
                 <p className="break-words text-sm text-[#d3d7c7]">{item.size} · {item.color} · {item.sku}</p>
                 {item.returnedQuantity > 0 && <p className="text-sm text-[#d3d7c7]">Returned quantity {item.returnedQuantity}</p>}
               </div>
-              <p>Qty {item.quantity} · {money(item.unitPrice * item.quantity)}</p>
+              <p>Qty {item.quantity} · {money(item.netPrice ?? item.unitPrice * item.quantity)}</p>
             </li>
           ))}
         </ul>

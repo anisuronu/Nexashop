@@ -21,7 +21,7 @@ export default async function ReportsPage({ searchParams }: {
   return (
     <AdminShell section="Sales reports">
       <h1 className="font-serif text-4xl">Sales reports</h1>
-      <p className="mt-3 text-[#d3d7c7]">Delivered orders minus returned units. Revenue uses the purchase price and excludes delivery fees.</p>
+      <p className="mt-3 text-[#d3d7c7]">Delivered orders minus returned units. Revenue uses the paid merchandise price after discounts.</p>
       <form method="get" action="/admin/reports" className="my-6 grid gap-4 rounded-2xl border border-white/15 p-5 sm:grid-cols-2 xl:grid-cols-4">
         <label className="text-sm font-semibold">From<input type="date" name="from" className={fieldClass} defaultValue={filters.from} /></label>
         <label className="text-sm font-semibold">To<input type="date" name="to" className={fieldClass} defaultValue={filters.to} /></label>

@@ -9,6 +9,9 @@ import { changeList } from "../shopping/store";
 import { Order } from "./model";
 import { quoteCart } from "./quote";
 import type { CheckoutInput, ResolveReturnInput, ReturnInput } from "./validation";
+import { allocatedRefund } from "../../promotions";
+import { Coupon } from "../promotions/models";
+import { consumeCoupon, releaseCoupon } from "../promotions/queries";
 
 export class OrderError extends Error {}
 
@@ -16,7 +19,7 @@ type Actor = { id: string; admin: boolean };
 
 async function prepareOrderWrites() {
   const connection = await connectDatabase();
-  await Promise.all([Order.init(), Product.init(), InventoryMovement.init()]);
+  await Promise.all([Order.init(), Product.init(), InventoryMovement.init(), Coupon.init()]);
   return connection;
 }
 
@@ -28,13 +31,16 @@ export async function placeOrder(accountId: string, identity: ShoppingIdentity, 
     const previous = await Order.findOne({ accountId, requestKey: input.requestKey }).select("_id").session(session);
     if (previous) return String(previous._id);
 
-    const quote = await quoteCart(list.cart, session);
+    const quote = await quoteCart(list.cart, list.couponCode, session);
     if (quote.lines.length === 0) throw new OrderError("Your cart is empty.");
     if (quote.lines.some((line) => !line.available)) {
       throw new OrderError("One or more items are unavailable. Update your cart before placing the order.");
     }
     if (quote.signature !== input.signature) {
       throw new OrderError("Your cart or the delivery price changed. Reload checkout to review the updated total.");
+    }
+    if (quote.discount?.kind === "coupon" && !await consumeCoupon(quote.discount.id, session)) {
+      throw new OrderError("This coupon is no longer available. Reload checkout for a new quote.");
     }
 
     const number = "NX-" + randomBytes(6).toString("hex").toUpperCase();
@@ -56,6 +62,7 @@ export async function placeOrder(accountId: string, identity: ShoppingIdentity, 
         size: line.variant.size,
         color: line.variant.color,
         unitPrice: line.price,
+        netPrice: line.price * line.quantity - line.discount,
         quantity: line.quantity,
         returnedQuantity: 0,
       });
@@ -70,7 +77,8 @@ export async function placeOrder(accountId: string, identity: ShoppingIdentity, 
       currency: "BDT",
       subtotal: quote.subtotal,
       shippingFee,
-      total: quote.subtotal + shippingFee,
+      total: quote.total + shippingFee,
+      promotion: quote.discount && { id: quote.discount.id, kind: quote.discount.kind, name: quote.discount.name, amount: quote.discount.amount },
       delivery: { name: input.name, phone: input.phone, address: input.address, district: input.district, zone: input.zone },
       payment: { method: "cod", status: "pending", collectedAmount: 0, refundedAmount: 0 },
       items,
@@ -78,6 +86,7 @@ export async function placeOrder(accountId: string, identity: ShoppingIdentity, 
     }], { session });
 
     list.cart = [];
+    list.couponCode = "";
     return String(order._id);
   });
 }
@@ -104,6 +113,7 @@ export async function cancelOrder(orderId: string, reason: string, actor: Actor)
       }, actor.id, session);
     }
     order.status = "cancelled";
+    if (order.promotion?.kind === "coupon") await releaseCoupon(order.promotion.id, session);
     order.payment.status = "cancelled";
     order.events.push({ at: new Date(), label: "Order cancelled", detail: reason, actorId: actor.id });
     await order.save({ session });
@@ -165,7 +175,9 @@ export async function reviewReturn(input: ResolveReturnInput, actor: Actor) {
       if (!item || request.quantity > item.quantity - item.returnedQuantity) {
         throw new OrderError("The returned quantity is no longer valid.");
       }
-      const refund = request.quantity * item.unitPrice;
+      const net = item.netPrice ?? item.quantity * item.unitPrice;
+      const refund = allocatedRefund(net, item.quantity, item.returnedQuantity + request.quantity)
+        - allocatedRefund(net, item.quantity, item.returnedQuantity);
       if (!input.refundedCash) {
         throw new OrderError(refund > 0
           ? "Confirm that the returned items were received and the cash refund was issued."

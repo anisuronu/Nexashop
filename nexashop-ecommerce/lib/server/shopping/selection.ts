@@ -11,8 +11,9 @@ export async function updateCart(identity: ShoppingIdentity, input: CartLine, op
   await changeList(identity, (list, session) => writeCartLine(list, input, operation, session));
 }
 
-export async function addOutfit(identity: ShoppingIdentity, lines: CartLine[]) {
+export async function addOutfit(identity: ShoppingIdentity, lines: CartLine[], validate?: (session: ClientSession) => Promise<void>) {
   await changeList(identity, async (list, session) => {
+    if (validate) await validate(session);
     for (const line of lines) await writeCartLine(list, line, "add", session);
   });
 }
@@ -56,11 +57,6 @@ export async function updateWishlist(identity: ShoppingIdentity, productId: stri
 
 function activeProductExists(productId: string, session: ClientSession) {
   return Product.exists({ _id: productId, status: "active" }).session(session);
-}
-
-export async function cartView(identity: ShoppingIdentity | null) {
-  const { cart } = await readList(identity);
-  return resolveCart(cart);
 }
 
 export async function resolveCart(cart: CartLine[], session?: ClientSession) {

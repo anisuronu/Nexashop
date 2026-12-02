@@ -8,6 +8,7 @@ const itemSchema = new Schema({
   size: { type: String, required: true },
   color: { type: String, required: true },
   unitPrice: { type: Number, required: true },
+  netPrice: { type: Number },
   quantity: { type: Number, required: true },
   returnedQuantity: { type: Number, required: true, default: 0 },
 }, { _id: false });
@@ -54,6 +55,12 @@ const orderSchema = new Schema({
   subtotal: { type: Number, required: true },
   shippingFee: { type: Number, required: true },
   total: { type: Number, required: true },
+  promotion: { type: new Schema({
+    kind: { type: String, required: true, enum: ["coupon", "bundle"] },
+    id: { type: String, required: true },
+    name: { type: String, required: true },
+    amount: { type: Number, required: true },
+  }, { _id: false }), default: undefined },
   delivery: { type: deliverySchema, required: true },
   payment: { type: paymentSchema, required: true },
   items: { type: [itemSchema], required: true },

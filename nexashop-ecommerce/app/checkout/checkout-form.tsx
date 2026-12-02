@@ -7,12 +7,14 @@ import { ActionForm } from "../components/action-form";
 import { fieldClass } from "../components/form-styles";
 import { submitOrder } from "../order-actions";
 
-export function CheckoutForm({ name, signature, requestKey, rates, subtotal }: {
+export function CheckoutForm({ name, signature, requestKey, rates, subtotal, total, promotion }: {
   name: string;
   signature: string;
   requestKey: string;
   rates: Record<ShippingZone, number>;
   subtotal: number;
+  total: number;
+  promotion?: string;
 }) {
   const [zone, setZone] = useState<ShippingZone>("dhaka");
 
@@ -41,9 +43,10 @@ export function CheckoutForm({ name, signature, requestKey, rates, subtotal }: {
         <p className="mt-1 text-sm text-[#d3d7c7]">Pay the courier when your order arrives.</p>
         <dl aria-live="polite" className="mt-4 grid gap-2">
           <div className="flex justify-between gap-3"><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>
+          {promotion && <div className="flex justify-between gap-3"><dt>{promotion}</dt><dd>−{money(subtotal - total)}</dd></div>}
           <div className="flex justify-between gap-3"><dt>Delivery</dt><dd>{money(rates[zone])}</dd></div>
           <div className="flex justify-between gap-3 border-t border-white/15 pt-3 font-semibold text-[#e1ed9d]">
-            <dt>Total due on delivery</dt><dd>{money(subtotal + rates[zone])}</dd>
+            <dt>Total due on delivery</dt><dd>{money(total + rates[zone])}</dd>
           </div>
         </dl>
       </div>

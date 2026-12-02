@@ -8,7 +8,7 @@ type ShoppingDocument = ShoppingList & { owner: string; expiresAt?: Date };
 export class ShoppingError extends Error {}
 
 export function emptyList(): ShoppingList {
-  return { cart: [], wishlist: [], looks: [] };
+  return { cart: [], wishlist: [], looks: [], couponCode: "" };
 }
 
 async function getStore() {
@@ -33,7 +33,7 @@ function ensureIndexes(store: Store) {
 
 function validList(document: ShoppingDocument | null): ShoppingList {
   return document && (!document.expiresAt || document.expiresAt > new Date())
-    ? { cart: document.cart, wishlist: document.wishlist, looks: document.looks ?? [] }
+    ? { cart: document.cart, wishlist: document.wishlist, looks: document.looks ?? [], couponCode: document.couponCode ?? "" }
     : emptyList();
 }
 
@@ -50,6 +50,7 @@ function mergeLists(account: ShoppingList, guest: ShoppingList) {
   account.wishlist = [...new Set([...account.wishlist, ...guest.wishlist])].slice(0, maxWishlistProducts);
   const lookIds = new Set(account.looks.map(({ id }) => id));
   account.looks = [...account.looks, ...guest.looks.filter(({ id }) => !lookIds.has(id))].slice(0, maxSavedLooks);
+  account.couponCode ||= guest.couponCode;
   return account;
 }
 

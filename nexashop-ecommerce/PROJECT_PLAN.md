@@ -10,8 +10,8 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 1B · Catalogue and inventory | Approved | Create categories and products, upload photos, and track stock by variant. |
 | 2A · Browse and cart | Approved | Search, filter variants, save products and manage guest and account carts. |
 | 2B · Orders and COD | Approved | Place and track COD orders, reserve stock, and manage fulfilment, cancellation and partial returns. |
-| 3A · Discovery and reporting | Ready for review | Configure and order outfits, publish scheduled collections, discover actual co-purchases, and export net sales. |
-| 3B · Promotions and budget shopping | Pending | Configure coupons and bundles, apply their prices through checkout and returns, and find available combinations under a budget. |
+| 3A · Discovery and reporting | Approved | Configure outfits, publish scheduled collections, discover actual co-purchases, and export net sales. |
+| 3B · Promotions and budget shopping | Ready for review | Configure offers, try variant bundles, apply a coupon, and find selections within a budget. Verify the discounts through checkout and returns. |
 | 4 · Advanced discovery | Pending | Validate visual search, personalization and the fashion assistant against the live catalogue. |
 | 5 · Retention enhancements | Pending | Review size suggestions, alerts, photo reviews, loyalty, referrals, cart suggestions and try-on separately. |
 | 6 · Launch validation | Pending | Verify payments, concurrent checkout, permissions, responsive UI, SEO, backups and recovery before launch. |

@@ -14,8 +14,8 @@ export const metadata: Metadata = { title: "Checkout · Nexashop" };
 
 export default async function CheckoutPage() {
   const user = await requireUser("/checkout");
-  const { cart } = await readList(await shoppingIdentity());
-  const quote = await quoteCart(cart);
+  const { cart, couponCode } = await readList(await shoppingIdentity());
+  const quote = await quoteCart(cart, couponCode);
   const canOrder = quote.lines.length > 0 && quote.lines.every(({ available }) => available);
 
   return (
@@ -26,18 +26,20 @@ export default async function CheckoutPage() {
         {canOrder ? (
           <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <section className="rounded-2xl border border-white/15 bg-[#222c1e] p-5 sm:p-6" aria-label="Delivery and payment">
-              <CheckoutForm name={user.name} signature={quote.signature} requestKey={randomUUID()} rates={quote.rates} subtotal={quote.subtotal} />
+              <CheckoutForm name={user.name} signature={quote.signature} requestKey={randomUUID()} rates={quote.rates}
+                subtotal={quote.subtotal} total={quote.total} promotion={quote.discount?.name} />
+              {quote.couponMessage && <p className="mt-4 text-sm text-[#ffc3ae]">{quote.couponMessage}</p>}
             </section>
             <aside className="self-start rounded-2xl border border-white/15 p-5">
               <h2 className="text-xl font-semibold">Order summary</h2>
               <ul className="mt-4 space-y-4">
-                {quote.lines.map(({ product, sku, quantity, price, variant }) => (
+                {quote.lines.map(({ product, sku, quantity, price, variant, discount }) => (
                   <li key={sku} className="flex justify-between gap-3">
                     <div className="min-w-0">
                       <p className="break-words font-semibold">{product?.name}</p>
                       <p className="mt-1 text-sm text-[#d3d7c7]">{variant?.size} · {variant?.color} · Qty {quantity}</p>
                     </div>
-                    <span className="shrink-0">{money((price ?? 0) * quantity)}</span>
+                    <span className="shrink-0">{money((price ?? 0) * quantity - discount)}</span>
                   </li>
                 ))}
               </ul>

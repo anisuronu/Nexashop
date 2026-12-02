@@ -13,6 +13,7 @@ export type ShoppingList = {
   cart: CartLine[];
   wishlist: string[];
   looks: SavedLook[];
+  couponCode: string;
 };
 
 export type SavedLook = { id: string; name: string; products: string[] };

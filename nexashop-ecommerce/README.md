@@ -54,3 +54,9 @@ Use `/admin/orders` to advance fulfilment and confirm cash collection on deliver
 - Use `/admin/outfits` to match two categories with a rule or curate an outfit using product codes. A matching in-stock source product displays the outfit on its detail page. Customers can choose variants, add the outfit to cart together, or save it to Wishlist.
 - Use `/admin/collections` to order products by code, upload a banner and schedule publication. Dates are inclusive and use Dhaka time. Published collections appear under `/collections`.
 - Use `/admin/reports` to filter delivered sales by date or category and export the selected ranking. Units and merchandise revenue subtract returned items. The public Discover page shows best sellers and seven-day trends when eligible sales exist.
+
+## Promotions and budget shopping
+
+- Use `/admin/promotions` to schedule fixed or percentage coupons and set their minimum subtotal or redemption limit. Create fixed-set or mix-and-match bundles with a fixed price, percentage off, or cheapest units free.
+- Use `/offers` to select in-stock variants. The cart compares active bundles with the entered coupon and applies whichever saves the most. Bundle limits apply per order. Coupon usage is counted at checkout and released on cancellation.
+- Use `/budget` to find itemized in-stock selections matching a merchandise budget and optional filters. You can replace one item while retaining the others. The server rechecks the selection budget and stock when you add it.

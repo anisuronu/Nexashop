@@ -72,7 +72,12 @@ function rankedSales(window: SalesWindow): PipelineStage[] {
       _id: "$items.productId",
       name: { $first: "$items.name" },
       units: { $sum: "$netUnits" },
-      revenue: { $sum: { $multiply: ["$netUnits", "$items.unitPrice"] } },
+      revenue: { $sum: { $let: {
+        vars: { net: { $ifNull: ["$items.netPrice", { $multiply: ["$items.quantity", "$items.unitPrice"] }] } },
+        in: { $subtract: ["$$net", { $floor: { $divide: [
+          { $multiply: ["$$net", { $ifNull: ["$items.returnedQuantity", 0] }] }, "$items.quantity",
+        ] } }] },
+      } } },
     } },
     { $lookup: { from: Product.collection.name, localField: "_id", foreignField: "_id", as: "product" } },
     { $set: { product: { $arrayElemAt: ["$product", 0] } } },
