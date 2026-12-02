@@ -1,17 +1,10 @@
-import { Shirt, ShoppingBag } from "lucide-react";
-import Link from "next/link";
+import { Shirt } from "lucide-react";
+import { SiteHeader } from "./components/site-header";
 
 export default function Home() {
   return (
     <>
-      <header className="border-b border-white/15">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
-          <Link href="/" className="flex items-center gap-3 text-xl font-bold tracking-tight">
-            <ShoppingBag size={22} aria-hidden="true" />
-            Nexashop
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-24">
         <section aria-labelledby="intro" className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center">
           <div>

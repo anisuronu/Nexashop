@@ -12,9 +12,12 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "db:dev": "node scripts/dev-db.mjs"
+    "db:dev": "node scripts/dev-db.mjs",
+    "admin:create": "node --env-file=.env.local --env-file-if-exists=.env.admin.local scripts/create-admin.ts"
   },
   "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.29",
+    "better-auth": "^1.7.29",
     "lucide-react": "^0.515.0",
     "mongoose": "^9.13.1",
     "next": "^16.5.0",

@@ -145,8 +145,8 @@ can support the requirements and recommend the simplest safe path.
 | Styling and components | Tailwind CSS through PostCSS, accessible React components and Lucide icons |
 | Backend | Next.js Route Handlers and server-only domain services under the same project |
 | Database and models | MongoDB with Mongoose, retaining the database technology used by the reference backend |
-| Authentication | Server-validated sessions in HttpOnly cookies and server-side role checks for admin operations |
-| Validation | Shared TypeScript schemas with server-side validation. Add Zod with the first write APIs. |
+| Authentication | Better Auth with the MongoDB adapter, HttpOnly session cookies and server-side role checks |
+| Validation | Better Auth validates account inputs. Use shared server-side schemas for catalogue and checkout writes. |
 | Images | Next.js Image for rendering. Add Cloudinary with catalogue uploads. |
 | Analytics | Use real order and return data. Add Recharts when reporting screens need charts. |
 | Smart features | Start with deterministic TypeScript outfit, bundle and budget services. Select embedding and model infrastructure when advanced discovery is implemented. |

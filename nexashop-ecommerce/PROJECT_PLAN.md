@@ -4,9 +4,9 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 
 | Milestone | Status | Review outcome |
 | --- | --- | --- |
-| 0A · Local foundation | Ready for review | Open the responsive storefront preview and navigate to planned collections. |
-| 0B · Development database | Ready for review | The Next.js readiness endpoint returns HTTP 200. Transaction commit and rollback passed locally. |
-| 1A · Accounts and admin access | Pending | Sign in and verify server-side role checks for admin operations. |
+| 0A · Local foundation | Approved | The responsive storefront preview runs locally. |
+| 0B · Development database | Approved | The readiness endpoint returns HTTP 200. Transaction commit and rollback passed locally. |
+| 1A · Accounts and admin access | Ready for review | Register, sign in, sign out and verify that only an administrator can open the admin overview. |
 | 1B · Catalogue and inventory | Pending | Manage categories, products, images, variant stock and inventory movements. Browse active products. |
 | 2A · Browse and cart | Pending | Use homepage sections, search, filters, product details, variant selection, wishlist and cart. |
 | 2B · Orders and COD | Pending | Place and track an order, validate server pricing and stock, and manage fulfilment, returns and cancellations in admin. |
