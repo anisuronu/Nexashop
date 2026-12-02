@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "../../lib/server/session";
 import { SignOut } from "../components/sign-out";
+import { AdminShell } from "./admin-shell";
 
 export const metadata: Metadata = { title: "Administration · Nexashop" };
 
@@ -22,23 +23,12 @@ export default async function AdminPage() {
   }
 
   return (
-    <>
-      <header className="border-b border-white/15">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 sm:px-10">
-          <Link href="/" className="text-xl font-bold tracking-tight">Nexashop Admin</Link>
-          <Link href="/account" className="font-semibold text-[#e1ed9d] hover:underline">My account</Link>
-        </div>
-      </header>
-      <main className="mx-auto grid max-w-6xl gap-6 px-6 py-12 sm:px-10 lg:grid-cols-[14rem_1fr]">
-        <nav aria-label="Administration" className="self-start rounded-2xl border border-white/15 p-4">
-          <Link href="/admin" aria-current="page" className="block rounded-xl bg-[#313d29] px-4 py-3 font-semibold">Overview</Link>
-        </nav>
+    <AdminShell section="Overview">
         <section className="rounded-3xl border border-white/15 bg-[#222c1e] p-6 sm:p-9">
           <h1 className="font-serif text-4xl sm:text-5xl">Administration</h1>
           <p className="mt-4 mb-6 break-words text-[#d3d7c7]">Signed in as {user.name}.</p>
           <SignOut />
         </section>
-      </main>
-    </>
+    </AdminShell>
   );
 }

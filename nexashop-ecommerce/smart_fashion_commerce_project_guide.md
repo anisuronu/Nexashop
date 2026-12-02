@@ -146,8 +146,8 @@ can support the requirements and recommend the simplest safe path.
 | Backend | Next.js Route Handlers and server-only domain services under the same project |
 | Database and models | MongoDB with Mongoose, retaining the database technology used by the reference backend |
 | Authentication | Better Auth with the MongoDB adapter, HttpOnly session cookies and server-side role checks |
-| Validation | Better Auth validates account inputs. Use shared server-side schemas for catalogue and checkout writes. |
-| Images | Next.js Image for rendering. Add Cloudinary with catalogue uploads. |
+| Validation | Better Auth validates account inputs. Zod validates catalogue writes and will validate checkout inputs. |
+| Images | Next.js Image for rendering. Local uploads use Sharp and MongoDB. Add Cloudinary when deployment storage is configured. |
 | Analytics | Use real order and return data. Add Recharts when reporting screens need charts. |
 | Smart features | Start with deterministic TypeScript outfit, bundle and budget services. Select embedding and model infrastructure when advanced discovery is implemented. |
 

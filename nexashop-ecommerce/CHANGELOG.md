@@ -6,3 +6,5 @@
 - Added a responsive Nexashop storefront preview and an implementation roadmap.
 - Simplified the storefront header and added a local MongoDB replica set with a development readiness endpoint.
 - Added customer registration, password login, logout and a server-protected admin overview.
+- Added category and product management, image uploads and variant stock adjustments with a transaction history.
+- Added a public catalogue with category filters and product detail pages.

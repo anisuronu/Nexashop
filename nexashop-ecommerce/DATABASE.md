@@ -3,3 +3,7 @@
 The server connects to MongoDB through Mongoose using `MONGODB_URI`. The loopback-only development replica set supports transactions and keeps data under `.local-mongo/`. Use a separate managed replica set and credentials for deployment. Data models, indexes and migrations will be documented as they are implemented.
 
 Better Auth uses the same MongoDB client through its transactional adapter. It owns the `user`, `account`, `session` and `rateLimit` collections. The adapter creates auth indexes, including unique email and session token indexes. Each user has either the `customer` or `admin` role.
+
+The catalogue stores top-level categories and one level of subcategories. Products reference their category and embed size and colour variants with globally unique SKUs and integer stock. Money is stored in integer poisha. Photos are normalized to WebP and stored in a separate image collection. Product edits that add or remove photos use a transaction.
+
+Inventory writes update the selected variant and insert an audit record in the same transaction. Each record captures the actor, SKU, delta, resulting balance, reason and timestamp. Stock starts at zero. A product version check stops a stale edit from overwriting a newer stock adjustment.

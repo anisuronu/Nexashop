@@ -9,9 +9,10 @@ export function SiteHeader() {
           <ShoppingBag size={22} aria-hidden="true" />
           Nexashop
         </Link>
-        <Link href="/account" className="text-sm font-semibold text-[#e1ed9d] hover:underline">
-          Account
-        </Link>
+        <nav aria-label="Store" className="flex items-center gap-4 text-sm font-semibold text-[#e1ed9d] sm:gap-6">
+          <Link href="/products" className="hover:underline">Shop</Link>
+          <Link href="/account" className="hover:underline">Account</Link>
+        </nav>
       </div>
     </header>
   );

@@ -29,3 +29,10 @@ Set `BETTER_AUTH_URL` in `.env.local` to the exact origin you use to open Next.j
 - For an admin, set `NEXASHOP_ADMIN_EMAIL` and `NEXASHOP_ADMIN_PASSWORD` in the ignored `.env.admin.local` file or in the current terminal, then run `npm run admin:create` and open `/admin`. Use a fresh email and a password with at least 12 characters.
 
 Set `BETTER_AUTH_URL` to the HTTPS origin for a hosted environment and use a separate secret. Set `TRUSTED_CLIENT_IP_HEADER` only when the deployment's trusted reverse proxy overwrites that header. Direct connections share a per-endpoint rate limit.
+
+## Catalogue and stock
+
+1. Sign in as an administrator and create a category under `/admin/categories`.
+2. Add a product under `/admin/products` with at least one size and colour variant. Upload up to four JPEG, PNG or WebP photos, each at most 1.5 MB.
+3. Use the product's **Stock** link to record receiving or a correction against a variant SKU. Each adjustment requires a reason.
+4. Set the product status to **Active** to show it under `/products`. Use **Archived** to remove it from the public catalogue while retaining its inventory history.
