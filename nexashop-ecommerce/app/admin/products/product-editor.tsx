@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { attributeLabels, collections, imageURL, productStatuses, type CatalogueProduct, type ProductVariant } from "../../../lib/catalogue";
 import { updateProduct } from "../catalogue-actions";
-import { ActionForm } from "../form-components";
-import { fieldClass, secondaryClass } from "../form-styles";
+import { ActionForm } from "../../components/action-form";
+import { fieldClass, secondaryClass } from "../../components/form-styles";
 
 type Options = { id: string; name: string; parentId: string | null }[];
 

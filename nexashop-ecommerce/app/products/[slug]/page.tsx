@@ -5,6 +5,7 @@ import { attributeLabels, money } from "../../../lib/catalogue";
 import { findPublicProduct } from "../../../lib/server/catalogue/queries";
 import { SiteHeader } from "../../components/site-header";
 import { ProductPhoto } from "../product-image";
+import { PurchaseOptions } from "../purchase-options";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,6 +46,7 @@ export default async function ProductPage({ params }: Props) {
               {product.salePrice !== null && <s className="text-base text-[#d3d7c7]">{money(product.price)}</s>}
             </p>
             {product.description && <p className="mt-5 whitespace-pre-line break-words text-[#d3d7c7]">{product.description}</p>}
+            <PurchaseOptions product={product} />
             <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
               {attributes.map(([key, label]) => {
                 const value = product.attributes[key as keyof typeof attributeLabels];

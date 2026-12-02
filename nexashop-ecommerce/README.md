@@ -36,3 +36,7 @@ Set `BETTER_AUTH_URL` to the HTTPS origin for a hosted environment and use a sep
 2. Add a product under `/admin/products` with at least one size and colour variant. Upload up to four JPEG, PNG or WebP photos, each at most 1.5 MB.
 3. Use the product's **Stock** link to record receiving or a correction against a variant SKU. Each adjustment requires a reason.
 4. Set the product status to **Active** to show it under `/products`. Use **Archived** to remove it from the public catalogue while retaining its inventory history.
+
+## Shopping preview
+
+Search or filter under `/products`. Open an active product to choose an in-stock size and colour or save it to `/wishlist`. Open `/cart` to change quantities and see the current subtotal. Signing in merges a guest list into the account. Checkout and stock reservations arrive in Phase 2B.

@@ -3,6 +3,7 @@
 import { useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "../../lib/auth-client";
+import { mergeGuestShopping } from "../shopping-actions";
 
 type AuthFormProps = { mode: "register" } | { mode: "login"; destination: "/account" | "/admin" };
 
@@ -34,6 +35,9 @@ export function AuthForm(props: AuthFormProps) {
         return;
       }
 
+      if (props.mode === "login") {
+        await mergeGuestShopping().catch(() => {});
+      }
       router.replace(props.mode === "register" ? "/login?registered=1" : props.destination);
       router.refresh();
     } catch {

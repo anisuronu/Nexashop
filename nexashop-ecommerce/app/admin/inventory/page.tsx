@@ -4,8 +4,8 @@ import { findAdminProduct, getInventoryHistory } from "../../../lib/server/catal
 import { requireUser } from "../../../lib/server/session";
 import { AdminShell } from "../admin-shell";
 import { changeStock } from "../catalogue-actions";
-import { ActionForm } from "../form-components";
-import { fieldClass } from "../form-styles";
+import { ActionForm } from "../../components/action-form";
+import { fieldClass } from "../../components/form-styles";
 
 const dateFormat = new Intl.DateTimeFormat("en-BD", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
 

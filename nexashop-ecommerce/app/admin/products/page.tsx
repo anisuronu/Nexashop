@@ -5,7 +5,7 @@ import { requireUser } from "../../../lib/server/session";
 import { money } from "../../../lib/catalogue";
 import { Pagination } from "../../components/pagination";
 import { AdminShell } from "../admin-shell";
-import { buttonClass } from "../form-styles";
+import { buttonClass } from "../../components/form-styles";
 
 export default async function AdminProductsPage({ searchParams }: {
   searchParams: Promise<{ page?: string; status?: string }>;

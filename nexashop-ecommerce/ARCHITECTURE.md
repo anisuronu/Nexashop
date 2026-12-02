@@ -7,3 +7,5 @@ The storefront shell and development database connection run independently. Mong
 Better Auth handles password hashing, database-backed sessions, cookies and authentication rate limits. The server reads the current role before rendering the admin overview. The terminal-only administrator bootstrap creates a fresh user with the admin role. Public registration defaults to the customer role.
 
 Catalogue pages use shared server queries. Admin forms use Next.js Server Actions that repeat the role check and validate inputs with Zod. Sharp normalizes images before they are stored in MongoDB. This makes the local catalogue usable with the existing development database. Cloudinary remains a deployment integration.
+
+The storefront searches active products and applies size, colour and stock filters to the same variant. Shopping Server Actions resolve the owner from the session or guest cookie and validate quantities against available stock. A cart records purchase intent. Checkout will separately validate and reserve inventory.

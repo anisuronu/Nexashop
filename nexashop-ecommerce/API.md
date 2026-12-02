@@ -7,3 +7,5 @@ Business endpoints use the `/api/v1` prefix.
 The Better Auth handler is mounted at `/api/v1/auth`. The account screens use `POST /sign-up/email`, `POST /sign-in/email` and `POST /sign-out` under that prefix. `GET /get-session` reads the session associated with the request cookie. Requests to protected pages are checked on the server.
 
 `GET /api/v1/product-images/:id` streams a normalized WebP. Active product images are public. An administrator session is required for draft and archived product images. Category edits, product edits and inventory adjustments use authenticated Server Actions.
+
+`/products` accepts `q`, `category`, `collection`, `size`, `color`, `stock=1`, `sort` and `page` as query parameters. Cart and wishlist changes use Server Actions that derive the owner from the current request. Clients send IDs and quantities, and the server reads prices from the catalogue.

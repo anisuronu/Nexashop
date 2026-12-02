@@ -8,3 +8,5 @@
 - Added customer registration, password login, logout and a server-protected admin overview.
 - Added category and product management, image uploads and variant stock adjustments with a transaction history.
 - Added a public catalogue with category filters and product detail pages.
+- Added catalogue search, variant filters, price sorting and a catalogue-backed home page.
+- Added guest and account wishlists and carts, with sign-in merging and server-side price and stock checks.

@@ -3,8 +3,8 @@ import { requireUser } from "../../../lib/server/session";
 import { listCategories } from "../../../lib/server/catalogue/queries";
 import { AdminShell } from "../admin-shell";
 import { updateCategory } from "../catalogue-actions";
-import { ActionForm } from "../form-components";
-import { fieldClass } from "../form-styles";
+import { ActionForm } from "../../components/action-form";
+import { fieldClass } from "../../components/form-styles";
 
 export default async function CategoriesPage() {
   if ((await requireUser("/admin")).role !== "admin") notFound();

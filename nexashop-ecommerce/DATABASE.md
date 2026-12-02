@@ -7,3 +7,5 @@ Better Auth uses the same MongoDB client through its transactional adapter. It o
 The catalogue stores top-level categories and one level of subcategories. Products reference their category and embed size and colour variants with globally unique SKUs and integer stock. Money is stored in integer poisha. Photos are normalized to WebP and stored in a separate image collection. Product edits that add or remove photos use a transaction.
 
 Inventory writes update the selected variant and insert an audit record in the same transaction. Each record captures the actor, SKU, delta, resulting balance, reason and timestamp. Stock starts at zero. A product version check stops a stale edit from overwriting a newer stock adjustment.
+
+The `shoppinglists` collection stores a wishlist of product IDs and cart lines with product ID, SKU and quantity. Each list has one unique owner. Account lists use the account ID. Guest lists use a hash of a random HttpOnly cookie and have a 30-day inactivity expiry. Guest-to-account merges are transactional. Cart prices and availability come from the current catalogue.

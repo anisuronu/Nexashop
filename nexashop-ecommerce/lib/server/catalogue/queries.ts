@@ -1,6 +1,7 @@
-import type { Types } from "mongoose";
+import { Types, type PipelineStage } from "mongoose";
 import { cache } from "react";
 import type { CatalogueProduct } from "../../catalogue";
+import type { CatalogueFilters } from "../../storefront-filters";
 import { connectDatabase } from "../database";
 import { Category, InventoryMovement, Product, type ProductDocument } from "./models";
 import { idSchema } from "./validation";
@@ -56,12 +57,79 @@ export const findPublicProduct = cache(async function findPublicProduct(slug: st
   return product ? serializeProduct(product) : null;
 });
 
-export async function listProducts(page: number, categoryIds?: string[]) {
+export async function listProducts(page: number) {
   await connectDatabase();
-  const filter = categoryIds ? { status: "active" as const, categoryId: { $in: categoryIds } } : {};
-  const rows = await Product.find(filter).sort({ createdAt: -1, _id: -1 })
+  const rows = await Product.find().sort({ createdAt: -1, _id: -1 })
     .skip((page - 1) * cataloguePageSize).limit(cataloguePageSize + 1).lean();
   return { products: rows.slice(0, cataloguePageSize).map(serializeProduct), hasNext: rows.length > cataloguePageSize };
+}
+
+export async function findPublicProductsByIds(ids: string[]) {
+  if (ids.length === 0) return [];
+  await connectDatabase();
+  const products = await Product.find({ _id: { $in: ids }, status: "active" }).lean();
+  return products.map(serializeProduct);
+}
+
+function escapeSearch(value: string) {
+  return value.replace(/[.*+?^{}()|[\]\\$]/g, "\\$&");
+}
+
+export async function browseProducts(
+  page: number,
+  filters: Partial<CatalogueFilters> = {},
+  categoryIds?: string[],
+  pageSize = cataloguePageSize,
+) {
+  await connectDatabase();
+  const filter: Record<string, unknown> = { status: "active" };
+  if (categoryIds) filter.categoryId = { $in: categoryIds.map((id) => new Types.ObjectId(id)) };
+  if (filters.collection) filter.audience = filters.collection;
+  if (filters.q) {
+    const search = new RegExp(escapeSearch(filters.q), "i");
+    filter.$or = ["name", "code", "description", "attributes.brand", "attributes.tags"].map((field) => ({ [field]: search }));
+  }
+  if (filters.size || filters.color || filters.stock) {
+    filter.variants = { $elemMatch: {
+      archived: false,
+      ...(filters.size ? { size: new RegExp("^" + escapeSearch(filters.size) + "$", "i") } : {}),
+      ...(filters.color ? { color: new RegExp("^" + escapeSearch(filters.color) + "$", "i") } : {}),
+      ...(filters.stock ? { stock: { $gt: 0 } } : {}),
+    } };
+  }
+
+  const pipeline: PipelineStage[] = [{ $match: filter }];
+  if (filters.sort && filters.sort !== "newest") {
+    pipeline.push(
+      { $set: { effectivePrice: { $ifNull: ["$salePrice", "$price"] } } },
+      { $sort: { effectivePrice: filters.sort === "price-low" ? 1 : -1, _id: -1 } },
+    );
+  } else {
+    pipeline.push({ $sort: { createdAt: -1, _id: -1 } });
+  }
+  pipeline.push({ $skip: (page - 1) * pageSize }, { $limit: pageSize + 1 });
+  const rows = await Product.aggregate<ProductDocument & { _id: Types.ObjectId }>(pipeline);
+  return { products: rows.slice(0, pageSize).map(serializeProduct), hasNext: rows.length > pageSize };
+}
+
+export async function catalogueOptions() {
+  await connectDatabase();
+  const [options] = await Product.aggregate<{
+    sizes: { _id: string }[];
+    colors: { _id: string }[];
+  }>([
+    { $match: { status: "active" } },
+    { $unwind: "$variants" },
+    { $match: { "variants.archived": false } },
+    { $facet: {
+      sizes: [{ $group: { _id: "$variants.size" } }, { $sort: { _id: 1 } }, { $limit: 100 }],
+      colors: [{ $group: { _id: "$variants.color" } }, { $sort: { _id: 1 } }, { $limit: 100 }],
+    } },
+  ]);
+  return {
+    sizes: options?.sizes.map(({ _id }) => _id) ?? [],
+    colors: options?.colors.map(({ _id }) => _id) ?? [],
+  };
 }
 
 export async function getInventoryHistory(productId?: string) {

@@ -7,8 +7,8 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 0A · Local foundation | Approved | The responsive storefront preview runs locally. |
 | 0B · Development database | Approved | The readiness endpoint returns HTTP 200. Transaction commit and rollback passed locally. |
 | 1A · Accounts and admin access | Approved | Customer signup and login, server-side admin permissions and logout. |
-| 1B · Catalogue and inventory | Ready for review | Create a category and product, upload a photo, record stock against a variant and view the active product in the shop. |
-| 2A · Browse and cart | Pending | Use homepage sections, search, filters, product details, variant selection, wishlist and cart. |
+| 1B · Catalogue and inventory | Approved | Create categories and products, upload photos, and track stock by variant. |
+| 2A · Browse and cart | Ready for review | Search the shop, filter available variants, save products, and update quantities in a guest or account cart. |
 | 2B · Orders and COD | Pending | Place and track an order, validate server pricing and stock, and manage fulfilment, returns and cancellations in admin. |
 | 3 · Smart shopping and reporting | Pending | Use outfit rules, saved looks, real sales reports, related purchases, collections, coupons, bundles and budget combinations. |
 | 4 · Advanced discovery | Pending | Validate visual search, personalization and the fashion assistant against the live catalogue. |
