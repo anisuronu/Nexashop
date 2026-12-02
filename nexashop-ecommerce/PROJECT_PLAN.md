@@ -13,8 +13,8 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 3A · Discovery and reporting | Approved | Configure outfits, publish scheduled collections, discover actual co-purchases, and export net sales. |
 | 3B · Promotions and budget shopping | Approved | Configure offers, apply a coupon, and find selections within a budget with promotion-aware checkout and returns. |
 | 4 · Advanced discovery | Approved | Compare a reference photo, set preferences and ask the catalogue-backed shopping assistant. |
-| 5A · Product and shopping retention | Ready for review | Review size suggestions, price and restock watches, moderated photo reviews and cart suggestions. |
-| 5B · Loyalty, referrals and try-on | Pending | Review loyalty points, referral rewards and the virtual try-on experience. |
+| 5A · Product and shopping retention | Approved | Use size suggestions, price and restock watches, moderated reviews and cart suggestions. |
+| 5B · Loyalty, referrals and try-on | Ready for review | Earn and redeem points, apply a referral code, check cancellation and return adjustments, and place a garment in a local 2D preview. |
 | 6 · Launch validation | Pending | Verify payments, concurrent checkout, permissions, responsive UI, SEO, backups and recovery before launch. |
 
 Online payment integration follows provider and merchant-account selection. COD is the first end-to-end payment path.

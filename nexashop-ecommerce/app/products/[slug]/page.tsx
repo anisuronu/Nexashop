@@ -58,6 +58,7 @@ export default async function ProductPage({ params }: Props) {
             <SizeGuide product={product} />
             <ProductAlerts product={product} signedIn={Boolean(user)} />
             <Link href={"/assistant?product=" + encodeURIComponent(product.slug)} className="mt-4 inline-flex text-sm font-semibold text-[#e1ed9d] underline">Ask about this item</Link>
+            {product.imageIds[0] && <Link href={"/try-on?product=" + encodeURIComponent(product.slug)} className="mt-4 ml-4 inline-flex text-sm font-semibold text-[#e1ed9d] underline">Preview on your photo</Link>}
             <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
               {attributes.map(([key, label]) => {
                 const value = product.attributes[key as keyof typeof attributeLabels];

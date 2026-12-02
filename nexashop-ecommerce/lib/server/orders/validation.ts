@@ -15,6 +15,7 @@ export const checkoutInput = z.object({
   address: z.string().trim().min(8, "Enter the full delivery address.").max(300),
   district: z.string().trim().min(2, "Enter the city or district.").max(100),
   zone: z.enum(shippingZones),
+  points: z.string().regex(/^\d{1,9}$/, "Enter a valid number of points.").transform(Number).prefault("0"),
 }).refine(({ district, zone }) => {
   const isDhaka = /^(dhaka|ঢাকা)$/iu.test(district);
   return isDhaka === (zone === "dhaka");

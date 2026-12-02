@@ -17,3 +17,4 @@
 - Added scheduled coupons, bundle offers, a budget planner and promotion-aware checkout, returns and reporting.
 - Added local visual product search, opt-in recommendations and a catalogue-backed shopping assistant.
 - Added measured size suggestions, in-app shopping alerts, moderated verified photo reviews and cart recommendations.
+- Added loyalty points, referral rewards, cancellation and return adjustments, and a browser-local virtual try-on preview.

@@ -1,4 +1,5 @@
 import { money } from "../../lib/catalogue";
+import { pointValue } from "../../lib/rewards";
 import { fulfilmentLabels, orderDate, paymentLabel, shippingLabels } from "../../lib/orders";
 import type { OrderDetailsData } from "../../lib/server/orders/queries";
 
@@ -25,12 +26,16 @@ export function OrderDetails({ order }: { order: OrderDetailsData }) {
           <dl className="mt-3 grid gap-2 text-sm">
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(order.subtotal)}</dd></div>
             {order.promotion && <div className="flex justify-between"><dt>{order.promotion.name}</dt><dd>−{money(order.promotion.amount)}</dd></div>}
+            {order.rewards && order.rewards.spent > 0 && <div className="flex justify-between"><dt>Reward points</dt><dd>−{money(order.rewards.spent * pointValue)}</dd></div>}
             <div className="flex justify-between"><dt>Delivery fee</dt><dd>{money(order.shippingFee)}</dd></div>
             <div className="flex justify-between border-t border-white/15 pt-2 font-semibold"><dt>Order total</dt><dd>{money(order.total)}</dd></div>
             {order.payment.refundedAmount > 0 && (
               <div className="flex justify-between"><dt>Cash refunded</dt><dd>{money(order.payment.refundedAmount)}</dd></div>
             )}
           </dl>
+          {order.rewards && (order.rewards.earned > 0 || order.rewards.restored > 0) && (
+            <p className="mt-3 text-sm text-[#d3d7c7]">Points earned {order.rewards.earned} · Points restored {order.rewards.restored}</p>
+          )}
         </section>
       </div>
       <section className="rounded-2xl border border-white/15 p-5">

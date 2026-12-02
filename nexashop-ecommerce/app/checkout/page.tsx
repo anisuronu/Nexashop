@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { money } from "../../lib/catalogue";
+import { redeemablePoints } from "../../lib/rewards";
+import { Wallet } from "../../lib/server/rewards/models";
 import { quoteCart } from "../../lib/server/orders/quote";
 import { requireUser } from "../../lib/server/session";
 import { shoppingIdentity } from "../../lib/server/shopping/identity";
@@ -16,6 +18,8 @@ export default async function CheckoutPage() {
   const user = await requireUser("/checkout");
   const { cart, couponCode } = await readList(await shoppingIdentity());
   const quote = await quoteCart(cart, couponCode);
+  const wallet = await Wallet.findById(user.id).select("balance").lean();
+  const maxPoints = redeemablePoints(wallet?.balance ?? 0, quote.total);
   const canOrder = quote.lines.length > 0 && quote.lines.every(({ available }) => available);
 
   return (
@@ -27,7 +31,7 @@ export default async function CheckoutPage() {
           <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <section className="rounded-2xl border border-white/15 bg-[#222c1e] p-5 sm:p-6" aria-label="Delivery and payment">
               <CheckoutForm name={user.name} signature={quote.signature} requestKey={randomUUID()} rates={quote.rates}
-                subtotal={quote.subtotal} total={quote.total} promotion={quote.discount?.name} />
+                subtotal={quote.subtotal} total={quote.total} promotion={quote.discount?.name} maxPoints={maxPoints} />
               {quote.couponMessage && <p className="mt-4 text-sm text-[#ffc3ae]">{quote.couponMessage}</p>}
             </section>
             <aside className="self-start rounded-2xl border border-white/15 p-5">

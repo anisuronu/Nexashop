@@ -28,6 +28,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
           <Link href="/visual-search" className={secondaryClass}>Find by photo</Link>
           <Link href="/recommendations" className={secondaryClass}>For you</Link>
           <Link href="/assistant" className={secondaryClass}>Shopping assistant</Link>
+          <Link href="/try-on" className={secondaryClass}>Virtual try-on</Link>
         </nav>
         <section className="mt-8" aria-labelledby="collections-title">
           <h2 id="collections-title" className="mb-4 text-2xl font-semibold">Shop collections</h2>

@@ -73,3 +73,10 @@ Use `/admin/orders` to advance fulfilment and confirm cash collection on deliver
 - Sign in to watch a product's price from its detail page or wishlist. Use the product page to watch a sold-out SKU. Updates appear in `/alerts` for the subscribing account.
 - Customers with a retained item from a delivered order can send a star rating, review and an optional photo. Use `/admin/reviews` to approve or reject pending submissions. Edited reviews return to moderation.
 - The cart suggests available outfit matches and products bought together with its items.
+
+## Loyalty, referrals and virtual try-on
+
+- Signed-in customers can open `/rewards` and earn 1 point per BDT 100 paid on retained delivered merchandise. Each point is worth BDT 1 and covers up to half the qualifying merchandise subtotal after promotions. Apply points at checkout.
+- Share the referral code available in Rewards. The invited customer enters it before their first order. Each account receives 50 points after the first eligible paid delivery. Returning all paid items from that delivery reverses the reward.
+- Cancellation and eligible returns restore applied points. Returns also update the points earned on retained merchandise. Adjustments can leave a negative balance that future earnings offset. Rewards apply to orders placed after this feature was added.
+- Open `/try-on` or **Preview on your photo** on a product with a photo. Upload your own photo, adjust the garment overlay, and download the approximate 2D result. Reference photos are processed in the browser.

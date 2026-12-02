@@ -30,7 +30,7 @@ export type CouponRule = {
 
 export type Discount = { id: string; name: string; kind: "bundle" | "coupon"; amount: number; shares: number[] };
 
-function proportional(amount: number, weights: number[]) {
+export function allocateDiscount(amount: number, weights: number[]) {
   const total = weights.reduce((sum, weight) => sum + weight, 0);
   if (!amount || !total) return weights.map(() => 0);
   const denominator = BigInt(total);
@@ -79,7 +79,7 @@ function bundleDiscount(lines: PriceLine[], bundle: BundleRule): Discount {
       }
     } else {
       const amount = bundle.kind === "fixed" ? Math.max(0, total - bundle.value) : Math.floor(total * bundle.value / 100);
-      proportional(amount, gross).forEach((share, i) => { shares[i] += share; });
+      allocateDiscount(amount, gross).forEach((share, i) => { shares[i] += share; });
     }
     chosen.forEach((count, i) => { remaining[i] -= count; });
   }
@@ -98,7 +98,7 @@ export function priceBasket(lines: PriceLine[], bundles: BundleRule[], coupon?: 
   if (coupon && subtotal >= coupon.minimum) {
     const amount = coupon.kind === "fixed" ? Math.min(coupon.value, subtotal) : Math.floor(subtotal * coupon.value / 100);
     if (amount > 0 && amount >= (discount?.amount ?? 0)) {
-      discount = { id: coupon.id, name: coupon.code, kind: "coupon", amount, shares: proportional(amount, gross) };
+      discount = { id: coupon.id, name: coupon.code, kind: "coupon", amount, shares: allocateDiscount(amount, gross) };
     }
   }
   return { subtotal, discount, total: subtotal - (discount?.amount ?? 0) };

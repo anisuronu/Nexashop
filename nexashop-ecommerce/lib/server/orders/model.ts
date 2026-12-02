@@ -9,6 +9,7 @@ const itemSchema = new Schema({
   color: { type: String, required: true },
   unitPrice: { type: Number, required: true },
   netPrice: { type: Number },
+  pointsValue: { type: Number },
   quantity: { type: Number, required: true },
   returnedQuantity: { type: Number, required: true, default: 0 },
 }, { _id: false });
@@ -55,6 +56,12 @@ const orderSchema = new Schema({
   subtotal: { type: Number, required: true },
   shippingFee: { type: Number, required: true },
   total: { type: Number, required: true },
+  rewards: { type: new Schema({
+    spent: { type: Number, required: true },
+    restored: { type: Number, required: true },
+    earned: { type: Number, required: true },
+    referralReversed: { type: Boolean, required: true },
+  }, { _id: false }), default: undefined },
   promotion: { type: new Schema({
     kind: { type: String, required: true, enum: ["coupon", "bundle"] },
     id: { type: String, required: true },

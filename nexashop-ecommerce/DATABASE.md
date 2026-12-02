@@ -25,3 +25,5 @@ Product images store versioned numeric visual features. Older images are indexed
 Variant chest and waist measurements are optional garment circumferences. Price-drop and restock events are committed with catalogue and stock writes. Account-specific watches record their start and read times, and display matching events from the start of the watch.
 
 Reviews are unique per account and product. They store moderation status and an optional image reference. Public reads show approved submissions, without account identifiers. Pending or rejected review photos are private to the author and administrators.
+
+Reward wallets store an integer balance, a unique referral code and the order that qualified a referral. The ledger records each adjustment. New orders snapshot the points spent and each line's allocation. The cash refund uses the remaining item payment, and point restoration uses the corresponding cumulative point allocation. Order, inventory, and reward changes commit together.
