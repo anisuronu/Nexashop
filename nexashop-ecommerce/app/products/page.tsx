@@ -6,7 +6,10 @@ import { SiteHeader } from "../components/site-header";
 import { CatalogueFilterForm } from "./catalogue-filter-form";
 import { ProductGrid } from "./product-grid";
 
-export const metadata: Metadata = { title: "Shop fashion · Nexashop" };
+export const metadata: Metadata = {
+  title: "Shop fashion · Nexashop",
+  alternates: { canonical: "/products" },
+};
 
 export default async function ProductsPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

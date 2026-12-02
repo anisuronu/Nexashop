@@ -1,4 +1,5 @@
 import { Shirt } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -10,6 +11,8 @@ import { shopPath } from "../lib/storefront-filters";
 import { SiteHeader } from "./components/site-header";
 import { ProductGrid } from "./products/product-grid";
 import { CampaignGrid } from "./collections/campaign-grid";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   await connection();

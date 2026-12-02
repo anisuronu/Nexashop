@@ -8,7 +8,10 @@ import { secondaryClass } from "../components/form-styles";
 import { ProductGrid } from "../products/product-grid";
 import { CampaignGrid } from "./campaign-grid";
 
-export const metadata: Metadata = { title: "Discover collections · Nexashop" };
+export const metadata: Metadata = {
+  title: "Discover collections · Nexashop",
+  alternates: { canonical: "/collections" },
+};
 
 export default async function DiscoverPage({ searchParams }: { searchParams: Promise<{ audience?: string }> }) {
   const { audience } = await searchParams;

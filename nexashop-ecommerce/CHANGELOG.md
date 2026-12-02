@@ -18,3 +18,4 @@
 - Added local visual product search, opt-in recommendations and a catalogue-backed shopping assistant.
 - Added measured size suggestions, in-app shopping alerts, moderated verified photo reviews and cart recommendations.
 - Added loyalty points, referral rewards, cancellation and return adjustments, and a browser-local virtual try-on preview.
+- Added production launch checks for concurrent COD checkout and permissions, storefront search metadata and security headers, and a MongoDB archive restore drill.

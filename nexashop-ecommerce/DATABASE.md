@@ -27,3 +27,12 @@ Variant chest and waist measurements are optional garment circumferences. Price-
 Reviews are unique per account and product. They store moderation status and an optional image reference. Public reads show approved submissions, without account identifiers. Pending or rejected review photos are private to the author and administrators.
 
 Reward wallets store an integer balance, a unique referral code and the order that qualified a referral. The ledger records each adjustment. New orders snapshot the points spent and each line's allocation. The cash refund uses the remaining item payment, and point restoration uses the corresponding cumulative point allocation. Order, inventory, and reward changes commit together.
+
+## Backup and recovery
+
+- Enable scheduled encrypted backups on the hosted replica set. Record the retention period and the recovery point and recovery time your store needs. Check the latest successful backup before a release.
+- For a manual single-database archive, pause application writes before running `mongodump --uri "<source database URI>" --archive="<protected archive path>" --gzip`. Resume writes once the dump finishes. Keep the archive in restricted backup storage because it contains account and order data. For recovery to a specific point in time, use the managed replica set's snapshot and oplog recovery features where supported.
+- Restore to a fresh, isolated database on a compatible MongoDB version. Use `mongorestore --uri "<restore cluster URI>" --archive="<archive path>" --gzip --stopOnError --nsFrom "<source-db>.*" --nsTo "<restore-db>.*"`. Compare collection counts and verify orders, stock, images and unique indexes before any cutover. Point a test instance at the restored database to check readiness and order reads. Record the restore time and recovery point.
+- The launch smoke test can run this drill with fixture data. Set `NEXASHOP_MONGODB_TOOLS_DIR` to the binaries folder and run `npm run test:launch` after the build. The test verifies an order and the unique checkout index in the restored namespace and removes the generated test databases.
+
+[MongoDB backup reference](https://www.mongodb.com/docs/database-tools/mongodump/) and [MongoDB restore reference](https://www.mongodb.com/docs/database-tools/mongorestore/).

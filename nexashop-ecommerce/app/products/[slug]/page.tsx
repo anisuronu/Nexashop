@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { attributeLabels, money } from "../../../lib/catalogue";
+import { attributeLabels, imageURL, money } from "../../../lib/catalogue";
 import { findPublicProduct } from "../../../lib/server/catalogue/queries";
 import { matchingOutfit } from "../../../lib/server/discovery/catalogue";
 import { relatedPurchases } from "../../../lib/server/discovery/sales";
@@ -19,9 +19,14 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await findPublicProduct((await params).slug);
   if (!product) return {};
+  const title = (product.attributes.seoTitle || product.name) + " · Nexashop";
+  const description = product.attributes.seoDescription || product.description.slice(0, 160);
+  const url = `/products/${encodeURIComponent(product.slug)}`;
   return {
-    title: (product.attributes.seoTitle || product.name) + " · Nexashop",
-    description: product.attributes.seoDescription || product.description.slice(0, 160),
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images: product.imageIds[0] ? [imageURL(product.imageIds[0])] : [] },
   };
 }
 

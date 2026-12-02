@@ -1,12 +1,25 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { imageURL } from "../../../lib/catalogue";
-import { publicCampaign } from "../../../lib/server/discovery/catalogue";
+import { findLiveCampaign, publicCampaign } from "../../../lib/server/discovery/catalogue";
 import { SiteHeader } from "../../components/site-header";
 import { ProductGrid } from "../../products/product-grid";
 
-export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const campaign = await findLiveCampaign((await params).slug);
+  if (!campaign) return {};
+  return {
+    title: campaign.name + " · Nexashop",
+    description: campaign.description.slice(0, 160),
+    alternates: { canonical: `/collections/${encodeURIComponent(campaign.slug)}` },
+  };
+}
+
+export default async function CollectionPage({ params }: Props) {
   const featured = await publicCampaign((await params).slug);
   if (!featured) notFound();
   const { campaign, products } = featured;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
 import { money } from "../../lib/catalogue";
@@ -5,6 +6,11 @@ import { bundleCatalogue } from "../../lib/server/promotions/planner";
 import { liveBundles } from "../../lib/server/promotions/queries";
 import { SiteHeader } from "../components/site-header";
 import { BundlePicker } from "./bundle-picker";
+
+export const metadata: Metadata = {
+  title: "Bundle offers · Nexashop",
+  alternates: { canonical: "/offers" },
+};
 
 export default async function OffersPage() {
   await connection();

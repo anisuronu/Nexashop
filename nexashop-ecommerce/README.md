@@ -80,3 +80,16 @@ Use `/admin/orders` to advance fulfilment and confirm cash collection on deliver
 - Share the referral code available in Rewards. The invited customer enters it before their first order. Each account receives 50 points after the first eligible paid delivery. Returning all paid items from that delivery reverses the reward.
 - Cancellation and eligible returns restore applied points. Returns also update the points earned on retained merchandise. Adjustments can leave a negative balance that future earnings offset. Rewards apply to orders placed after this feature was added.
 - Open `/try-on` or **Preview on your photo** on a product with a photo. Upload your own photo, adjust the garment overlay, and download the approximate 2D result. Reference photos are processed in the browser.
+
+## Launch validation
+
+With the local replica set running, use `npm run lint`, `npm run typecheck`, `npm run build` and `npm run test:launch`. The launch test starts the built app on an available loopback port and creates a disposable database with sample products and accounts. It checks search metadata, order access, competing checkouts for one unit, duplicate submissions, COD collection and the admin sales export. To include a restore drill, set `NEXASHOP_MONGODB_TOOLS_DIR` to the folder containing `mongodump` and `mongorestore` before running the test.
+
+### Hosted release
+
+1. Use Node.js 24 and a dedicated MongoDB replica set. Set `MONGODB_URI`, a separate random `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` to the site's exact HTTPS origin. Keep these settings in the hosting service's environment.
+2. Run `npm ci`, `npm run build` and `npm start`. Route HTTPS through the hosting service, then verify that the catalogue loads and repeat signup, checkout and COD confirmation with approved test accounts on the hosted site.
+3. Verify a backup restore against a separate database. See [the database recovery procedure](DATABASE.md#backup-and-recovery).
+4. When the public site is ready for indexing, set `NEXASHOP_SITE_URL` to its HTTPS origin at build and runtime. Verify `/robots.txt`, `/sitemap.xml` and a product's canonical URL on that domain. Preview environments block indexing by default.
+
+Hosted checkout currently uses cash on delivery. Online payments require a provider and merchant account before integration and testing.

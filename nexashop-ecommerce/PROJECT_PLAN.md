@@ -14,7 +14,9 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 3B · Promotions and budget shopping | Approved | Configure offers, apply a coupon, and find selections within a budget with promotion-aware checkout and returns. |
 | 4 · Advanced discovery | Approved | Compare a reference photo, set preferences and ask the catalogue-backed shopping assistant. |
 | 5A · Product and shopping retention | Approved | Use size suggestions, price and restock watches, moderated reviews and cart suggestions. |
-| 5B · Loyalty, referrals and try-on | Ready for review | Earn and redeem points, apply a referral code, check cancellation and return adjustments, and place a garment in a local 2D preview. |
-| 6 · Launch validation | Pending | Verify payments, concurrent checkout, permissions, responsive UI, SEO, backups and recovery before launch. |
+| 5B · Loyalty, referrals and try-on | Approved | Earn and redeem points, apply a referral code, check cancellation and return adjustments, and place a garment in a local 2D preview. |
+| 6 · Launch validation | Approved | Production build, COD checkout and stock, permissions, responsive storefront, SEO, and fixture backup and restore. |
 
 Online payment integration follows provider and merchant-account selection. COD is the first end-to-end payment path.
+
+Hosted release still needs a hosting target, public HTTPS origin, production database and backup settings, and a smoke test on that environment.

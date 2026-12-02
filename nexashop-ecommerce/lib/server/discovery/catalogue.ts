@@ -1,4 +1,5 @@
 import { Types } from "mongoose";
+import { cache } from "react";
 import { hasStock, type CatalogueProduct } from "../../catalogue";
 import { Category, Product, type ProductDocument } from "../catalogue/models";
 import { serializeProduct } from "../catalogue/queries";
@@ -12,9 +13,13 @@ export async function publicCampaigns(limit?: number) {
   return limit === undefined ? query.lean() : query.limit(limit).lean();
 }
 
-export async function publicCampaign(slug: string) {
+export const findLiveCampaign = cache(async (slug: string) => {
   await connectDatabase();
-  const campaign = await Campaign.findOne({ slug, ...liveCampaign() }).lean();
+  return Campaign.findOne({ slug, ...liveCampaign() }).lean();
+});
+
+export async function publicCampaign(slug: string) {
+  const campaign = await findLiveCampaign(slug);
   if (!campaign) return null;
   const products = await orderedPublicProducts(campaign.productIds.map(String));
   return { campaign, products };
