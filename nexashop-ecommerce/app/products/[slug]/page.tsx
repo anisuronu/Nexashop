@@ -52,6 +52,7 @@ export default async function ProductPage({ params }: Props) {
             </p>
             {product.description && <p className="mt-5 whitespace-pre-line break-words text-[#d3d7c7]">{product.description}</p>}
             <PurchaseOptions product={product} />
+            <Link href={"/assistant?product=" + encodeURIComponent(product.slug)} className="mt-4 inline-flex text-sm font-semibold text-[#e1ed9d] underline">Ask about this item</Link>
             <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
               {attributes.map(([key, label]) => {
                 const value = product.attributes[key as keyof typeof attributeLabels];

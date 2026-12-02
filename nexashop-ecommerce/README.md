@@ -60,3 +60,9 @@ Use `/admin/orders` to advance fulfilment and confirm cash collection on deliver
 - Use `/admin/promotions` to schedule fixed or percentage coupons and set their minimum subtotal or redemption limit. Create fixed-set or mix-and-match bundles with a fixed price, percentage off, or cheapest units free.
 - Use `/offers` to select in-stock variants. The cart compares active bundles with the entered coupon and applies whichever saves the most. Bundle limits apply per order. Coupon usage is counted at checkout and released on cancellation.
 - Use `/budget` to find itemized in-stock selections matching a merchandise budget and optional filters. You can replace one item while retaining the others. The server rechecks the selection budget and stock when you add it.
+
+## Advanced discovery
+
+- Open `/visual-search` and submit a JPEG, PNG or WebP photo up to 1.5 MB. The local visual matcher compares colour distribution, spatial layout and coarse texture with stored product photos. Results are approximate and drawn from in-stock products.
+- Open `/recommendations` and sign in to enable personalization. Choose favourite categories and optionally include your wishlist and retained delivered purchases. Turning personalization off clears those settings.
+- Open `/assistant` for catalogue, budget, collection or photo-search questions. Use **Ask about this item** on a product page for outfit questions. The assistant uses local rules and store queries. It needs no external API key.

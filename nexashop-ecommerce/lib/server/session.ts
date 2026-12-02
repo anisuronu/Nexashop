@@ -13,7 +13,7 @@ export async function getCurrentUser() {
   return session?.user;
 }
 
-export async function requireUser(destination: "/account" | "/admin" | "/checkout" | "/orders") {
+export async function requireUser(destination: "/account" | "/admin" | "/checkout" | "/orders" | "/recommendations") {
   const user = await getCurrentUser();
   if (!user) {
     redirect(destination === "/account" ? "/login" : "/login?next=" + destination);

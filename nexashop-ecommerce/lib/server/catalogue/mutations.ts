@@ -1,6 +1,7 @@
 import mongoose, { type ClientSession } from "mongoose";
 import sharp from "sharp";
 import type { z } from "zod";
+import { imageFeatures, visualVersion } from "../advanced/visual-features";
 import { connectDatabase } from "../database";
 import { Category, InventoryMovement, Product, ProductImage } from "./models";
 import { categoryInput, productInput, stockInput } from "./validation";
@@ -49,6 +50,9 @@ export async function normalizeProductImages(files: File[]) {
 export async function saveProduct(input: ProductInput, images: Buffer[]) {
   const connection = await connectDatabase();
   await Promise.all([Product.init(), ProductImage.init(), Category.init()]);
+  const indexedImages = await Promise.all(images.map(async (data) => ({
+    data, visualVersion, visualFeatures: await imageFeatures(data),
+  })));
 
   return connection.transaction(async (session) => {
     if (!await Category.exists({ _id: input.categoryId }).session(session)) {
@@ -74,8 +78,8 @@ export async function saveProduct(input: ProductInput, images: Buffer[]) {
 
     const keptImages = product.imageIds.filter((id) => keep.has(String(id)));
     const removedImages = product.imageIds.filter((id) => !keep.has(String(id)));
-    const newImages = images.length
-      ? await ProductImage.insertMany(images.map((data) => ({ data })), { session })
+    const newImages = indexedImages.length
+      ? await ProductImage.insertMany(indexedImages, { session })
       : [];
 
     product.set({

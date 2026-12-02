@@ -4,6 +4,7 @@ import { collections } from "../../lib/catalogue";
 import { publicCampaigns } from "../../lib/server/discovery/catalogue";
 import { popularProducts, trendingProducts } from "../../lib/server/discovery/sales";
 import { SiteHeader } from "../components/site-header";
+import { secondaryClass } from "../components/form-styles";
 import { ProductGrid } from "../products/product-grid";
 import { CampaignGrid } from "./campaign-grid";
 
@@ -23,6 +24,11 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-10 sm:px-10 sm:py-14">
         <h1 className="font-serif text-5xl">Discover</h1>
+        <nav className="mt-5 flex flex-wrap gap-3" aria-label="Shopping tools">
+          <Link href="/visual-search" className={secondaryClass}>Find by photo</Link>
+          <Link href="/recommendations" className={secondaryClass}>For you</Link>
+          <Link href="/assistant" className={secondaryClass}>Shopping assistant</Link>
+        </nav>
         <section className="mt-8" aria-labelledby="collections-title">
           <h2 id="collections-title" className="mb-4 text-2xl font-semibold">Shop collections</h2>
           {campaigns.length > 0 ? <CampaignGrid campaigns={campaigns} /> : (

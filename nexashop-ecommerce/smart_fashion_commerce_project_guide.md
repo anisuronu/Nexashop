@@ -515,12 +515,12 @@ prices or stock.
 Allow a customer to upload a reference image of a clothing item and find
 similar products in the store.
 
-Future technical approach:
+Phase 4 uses the following local approach:
 
 -   Validate and safely process the uploaded image.
--   Extract visual features using CLIP/OpenCLIP or a suitable model.
--   Store product image embeddings.
--   Search similar embeddings with a vector index selected during the advanced discovery milestone.
+-   Extract versioned colour, spatial layout and texture features with Sharp.
+-   Store those features alongside catalogue images and index older photos as needed.
+-   Rank the nearest features in the active catalogue. Semantic image models remain a possible extension.
 -   Filter results by active status and available stock.
 -   Show similar products with their actual images and prices.
 
@@ -546,6 +546,8 @@ recommendation services. It must not invent products or claim
 unavailable items are in stock.
 
 Keep the assistant optional and introduce it after core shopping works.
+The first version interprets common shopping requests with local rules and
+calls the actual catalogue, budget, outfit and published-collection services.
 
 ------------------------------------------------------------------------
 

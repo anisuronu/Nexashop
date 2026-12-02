@@ -15,3 +15,4 @@
 - Added rule-based and curated outfits, saved looks and bulk variant cart updates.
 - Added scheduled collections with banner uploads, organic sales rankings, related purchases and an admin CSV report.
 - Added scheduled coupons, bundle offers, a budget planner and promotion-aware checkout, returns and reporting.
+- Added local visual product search, opt-in recommendations and a catalogue-backed shopping assistant.

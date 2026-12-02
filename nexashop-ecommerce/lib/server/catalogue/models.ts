@@ -40,6 +40,8 @@ productSchema.index({ status: 1, categoryId: 1, createdAt: -1 });
 
 const imageSchema = new Schema({
   data: { type: Buffer, required: true },
+  visualVersion: { type: Number },
+  visualFeatures: { type: [Number], default: undefined },
 });
 
 const movementSchema = new Schema({

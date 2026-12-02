@@ -15,3 +15,5 @@ Checkout requires an account, recomputes prices and delivery fees, and uses an a
 Discovery reads active catalogue products, published campaigns and aggregated delivered sales. Outfit rules run in priority order and require available variants. Adding an outfit uses a single cart transaction. Campaign banner replacement uses the same image normalization and transactional storage as product photos.
 
 The bestseller ranking uses net units retained by customers. Trending uses a rolling seven-day delivery window. Product pairs use the count of delivered orders in which both products still have a positive retained quantity. Two or more deliveries qualify as frequently bought together.
+
+Local visual search compares versioned image descriptors in batches across active products and checks availability before rendering. The matcher ranks by colour, spatial palette and texture. A semantic image model and standalone vector service are possible later extensions. The shopping assistant uses a deterministic intent dispatcher over existing catalogue, outfit, campaign and budget queries.
