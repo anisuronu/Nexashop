@@ -3,9 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { attributeLabels, money } from "../../../lib/catalogue";
 import { findPublicProduct } from "../../../lib/server/catalogue/queries";
+import { matchingOutfit } from "../../../lib/server/discovery/catalogue";
+import { relatedPurchases } from "../../../lib/server/discovery/sales";
 import { SiteHeader } from "../../components/site-header";
 import { ProductPhoto } from "../product-image";
 import { PurchaseOptions } from "../purchase-options";
+import { LookOptions } from "../look-options";
+import { ProductGrid } from "../product-grid";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const product = await findPublicProduct((await params).slug);
   if (!product) notFound();
+  const [look, related] = await Promise.all([matchingOutfit(product), relatedPurchases(product.id)]);
   const availableVariants = product.variants.filter((variant) => !variant.archived);
   const attributes = Object.entries(attributeLabels).filter(([key]) => !["tags", "seoTitle", "seoDescription"].includes(key));
 
@@ -64,6 +69,22 @@ export default async function ProductPage({ params }: Props) {
             </ul>
           </section>
         </div>
+        {look && (
+          <section className="mt-12 border-t border-white/15 pt-8" aria-labelledby="complete-look">
+            <h2 id="complete-look" className="font-serif text-4xl">Complete your look</h2>
+            <p className="mt-2 mb-5 text-[#d3d7c7]">{look.name}</p>
+            <LookOptions products={[product, ...look.products]} allowSave />
+          </section>
+        )}
+        {([
+          { id: "frequently", title: "Frequently bought together", products: related.frequently },
+          { id: "also", title: "Customers also bought", products: related.also },
+        ]).map(({ id, title, products }) => products.length > 0 && (
+          <section key={id} className="mt-12 border-t border-white/15 pt-8" aria-labelledby={id + "-purchases"}>
+            <h2 id={id + "-purchases"} className="mb-5 font-serif text-4xl">{title}</h2>
+            <ProductGrid products={products} />
+          </section>
+        ))}
       </main>
     </>
   );

@@ -2,6 +2,7 @@ import { getAuth } from "../../../../../lib/server/auth";
 import { connectDatabase } from "../../../../../lib/server/database";
 import { Product, ProductImage } from "../../../../../lib/server/catalogue/models";
 import { idSchema } from "../../../../../lib/server/catalogue/validation";
+import { Campaign, liveCampaign } from "../../../../../lib/server/discovery/models";
 
 export const runtime = "nodejs";
 
@@ -10,7 +11,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!idSchema.safeParse(id).success) return new Response(null, { status: 404 });
 
   await connectDatabase();
-  const publicImage = await Product.exists({ status: "active", imageIds: id });
+  const publicImage = await Product.exists({ status: "active", imageIds: id })
+    || await Campaign.exists({ ...liveCampaign(), bannerId: id });
   if (!publicImage) {
     const auth = await getAuth();
     const session = await auth.api.getSession({

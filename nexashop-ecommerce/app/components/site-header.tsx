@@ -11,6 +11,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Store" className="flex flex-wrap items-center gap-4 text-sm font-semibold text-[#e1ed9d] sm:gap-6">
           <Link href="/products" className="hover:underline">Shop</Link>
+          <Link href="/collections" className="hover:underline">Discover</Link>
           <Link href="/wishlist" className="inline-flex items-center gap-1.5 hover:underline"><Heart size={16} aria-hidden="true" /> Wishlist</Link>
           <Link href="/cart" className="inline-flex items-center gap-1.5 hover:underline"><ShoppingBag size={16} aria-hidden="true" /> Cart</Link>
           <Link href="/account" className="hover:underline">Account</Link>

@@ -9,8 +9,9 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 1A · Accounts and admin access | Approved | Customer signup and login, server-side admin permissions and logout. |
 | 1B · Catalogue and inventory | Approved | Create categories and products, upload photos, and track stock by variant. |
 | 2A · Browse and cart | Approved | Search, filter variants, save products and manage guest and account carts. |
-| 2B · Orders and COD | Ready for review | Place and track a COD order, verify stock reservation, and manage fulfilment, cancellation and partial returns. |
-| 3 · Smart shopping and reporting | Pending | Use outfit rules, saved looks, real sales reports, related purchases, collections, coupons, bundles and budget combinations. |
+| 2B · Orders and COD | Approved | Place and track COD orders, reserve stock, and manage fulfilment, cancellation and partial returns. |
+| 3A · Discovery and reporting | Ready for review | Configure and order outfits, publish scheduled collections, discover actual co-purchases, and export net sales. |
+| 3B · Promotions and budget shopping | Pending | Configure coupons and bundles, apply their prices through checkout and returns, and find available combinations under a budget. |
 | 4 · Advanced discovery | Pending | Validate visual search, personalization and the fashion assistant against the live catalogue. |
 | 5 · Retention enhancements | Pending | Review size suggestions, alerts, photo reviews, loyalty, referrals, cart suggestions and try-on separately. |
 | 6 · Launch validation | Pending | Verify payments, concurrent checkout, permissions, responsive UI, SEO, backups and recovery before launch. |

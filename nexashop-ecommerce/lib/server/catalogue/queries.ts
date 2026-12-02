@@ -12,7 +12,7 @@ export function pageNumber(value: string | string[] | undefined) {
   return typeof value === "string" && /^\d{1,4}$/.test(value) ? Math.max(1, Number(value)) : 1;
 }
 
-function serializeProduct(product: ProductDocument & { _id: Types.ObjectId }): CatalogueProduct {
+export function serializeProduct(product: ProductDocument & { _id: Types.ObjectId }): CatalogueProduct {
   return {
     id: String(product._id),
     version: product.__v,

@@ -1,5 +1,5 @@
 import mongoose, { type ClientSession } from "mongoose";
-import { maxCartVariants, maxLineQuantity, maxWishlistProducts, type ShoppingList } from "../../shopping";
+import { maxCartVariants, maxLineQuantity, maxSavedLooks, maxWishlistProducts, type ShoppingList } from "../../shopping";
 import { connectDatabase } from "../database";
 import type { ShoppingIdentity } from "./identity";
 
@@ -8,7 +8,7 @@ type ShoppingDocument = ShoppingList & { owner: string; expiresAt?: Date };
 export class ShoppingError extends Error {}
 
 export function emptyList(): ShoppingList {
-  return { cart: [], wishlist: [] };
+  return { cart: [], wishlist: [], looks: [] };
 }
 
 async function getStore() {
@@ -33,7 +33,7 @@ function ensureIndexes(store: Store) {
 
 function validList(document: ShoppingDocument | null): ShoppingList {
   return document && (!document.expiresAt || document.expiresAt > new Date())
-    ? { cart: document.cart, wishlist: document.wishlist }
+    ? { cart: document.cart, wishlist: document.wishlist, looks: document.looks ?? [] }
     : emptyList();
 }
 
@@ -48,6 +48,8 @@ function mergeLists(account: ShoppingList, guest: ShoppingList) {
   }
 
   account.wishlist = [...new Set([...account.wishlist, ...guest.wishlist])].slice(0, maxWishlistProducts);
+  const lookIds = new Set(account.looks.map(({ id }) => id));
+  account.looks = [...account.looks, ...guest.looks.filter(({ id }) => !lookIds.has(id))].slice(0, maxSavedLooks);
   return account;
 }
 

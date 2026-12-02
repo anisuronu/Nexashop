@@ -12,3 +12,5 @@
 - Added guest and account wishlists and carts, with sign-in merging and server-side price and stock checks.
 - Added cash-on-delivery checkout, idempotent orders, stock reservation and customer tracking.
 - Added admin fulfilment, cancellation, partial returns, manual cash confirmation and refund records.
+- Added rule-based and curated outfits, saved looks and bulk variant cart updates.
+- Added scheduled collections with banner uploads, organic sales rankings, related purchases and an admin CSV report.

@@ -1,6 +1,7 @@
 export const maxLineQuantity = 99;
 export const maxCartVariants = 40;
 export const maxWishlistProducts = 80;
+export const maxSavedLooks = 20;
 
 export type CartLine = {
   productId: string;
@@ -11,6 +12,9 @@ export type CartLine = {
 export type ShoppingList = {
   cart: CartLine[];
   wishlist: string[];
+  looks: SavedLook[];
 };
+
+export type SavedLook = { id: string; name: string; products: string[] };
 
 export type ActionState = { error?: string; success?: string };

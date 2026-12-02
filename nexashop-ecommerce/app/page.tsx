@@ -4,15 +4,20 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { collections, imageURL } from "../lib/catalogue";
 import { browseProducts, listCategories } from "../lib/server/catalogue/queries";
+import { publicCampaigns } from "../lib/server/discovery/catalogue";
+import { popularProducts } from "../lib/server/discovery/sales";
 import { shopPath } from "../lib/storefront-filters";
 import { SiteHeader } from "./components/site-header";
 import { ProductGrid } from "./products/product-grid";
+import { CampaignGrid } from "./collections/campaign-grid";
 
 export default async function Home() {
   await connection();
-  const [categories, { products }] = await Promise.all([
+  const [categories, { products }, campaigns, best] = await Promise.all([
     listCategories(),
     browseProducts(1, {}, undefined, 4),
+    publicCampaigns(3),
+    popularProducts(),
   ]);
   const hero = products.find((product) => product.imageIds.length > 0);
   const roots = categories.filter(({ parentId }) => !parentId);
@@ -67,6 +72,24 @@ export default async function Home() {
               <Link href="/products" className="text-sm font-semibold text-[#e1ed9d] underline">View all</Link>
             </div>
             <ProductGrid products={products} />
+          </section>
+        )}
+        {campaigns.length > 0 && (
+          <section className="mt-14" aria-labelledby="featured-title">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+              <h2 id="featured-title" className="text-2xl font-semibold">Featured collections</h2>
+              <Link href="/collections" className="text-sm font-semibold text-[#e1ed9d] underline">Discover</Link>
+            </div>
+            <CampaignGrid campaigns={campaigns} />
+          </section>
+        )}
+        {best.length > 0 && (
+          <section className="mt-14" aria-labelledby="best-title">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+              <h2 id="best-title" className="text-2xl font-semibold">Best sellers</h2>
+              <Link href="/collections" className="text-sm font-semibold text-[#e1ed9d] underline">View rankings</Link>
+            </div>
+            <ProductGrid products={best} />
           </section>
         )}
       </main>

@@ -49,3 +49,7 @@ export function money(poisha: number) {
 export function imageURL(id: string) {
   return "/api/v1/product-images/" + id;
 }
+
+export function hasStock(product: CatalogueProduct) {
+  return product.variants.some(({ archived, stock }) => !archived && stock > 0);
+}

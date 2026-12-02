@@ -11,3 +11,7 @@ Catalogue pages use shared server queries. Admin forms use Next.js Server Action
 The storefront searches active products and applies size, colour and stock filters to the same variant. Shopping Server Actions resolve the owner from the session or guest cookie and validate quantities against available stock. A cart records purchase intent.
 
 Checkout requires an account, recomputes prices and delivery fees, and uses an atomic stock guard when reserving items. An idempotency key protects retries. Customer order reads are scoped by account. Admin fulfilment, cancellations and return reviews repeat authorization on the server. COD collection and refunds are confirmed by staff.
+
+Discovery reads active catalogue products, published campaigns and aggregated delivered sales. Outfit rules run in priority order and require available variants. Adding an outfit uses a single cart transaction. Campaign banner replacement uses the same image normalization and transactional storage as product photos.
+
+The bestseller ranking uses net units retained by customers. Trending uses a rolling seven-day delivery window. Product pairs use the count of delivered orders in which both products still have a positive retained quantity. Two or more deliveries qualify as frequently bought together.

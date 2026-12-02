@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { shoppingIdentity } from "../../lib/server/shopping/identity";
 import { wishlistView } from "../../lib/server/shopping/selection";
+import { hasStock } from "../../lib/catalogue";
 import { ActionForm } from "../components/action-form";
 import { buttonClass } from "../components/form-styles";
 import { SiteHeader } from "../components/site-header";
 import { ProductCard } from "../products/product-grid";
-import { changeWishlist } from "../shopping-actions";
+import { LookOptions } from "../products/look-options";
+import { changeSavedLook, changeWishlist } from "../shopping-actions";
 
 export const metadata: Metadata = { title: "Wishlist · Nexashop" };
 
 export default async function WishlistPage() {
-  const saved = await wishlistView(await shoppingIdentity());
+  const { saved, looks } = await wishlistView(await shoppingIdentity());
 
   return (
     <>
@@ -35,6 +37,27 @@ export default async function WishlistPage() {
               </li>
             ))}
           </ul>
+        )}
+        {looks.length > 0 && (
+          <section className="mt-10" aria-labelledby="saved-looks">
+            <h2 id="saved-looks" className="mb-5 font-serif text-3xl">Saved outfits</h2>
+            <div className="grid gap-4">
+              {looks.map((look) => (
+                <details key={look.id} className="rounded-2xl border border-white/15 p-5">
+                  <summary className="cursor-pointer break-words font-semibold">{look.name}</summary>
+                  <div className="mt-4 grid gap-4">
+                    {look.catalogue.length === look.products.length && look.catalogue.every(hasStock) ? (
+                      <LookOptions products={look.catalogue} />
+                    ) : <p className="text-[#d3d7c7]">Some items are currently unavailable.</p>}
+                    <ActionForm action={changeSavedLook} label="Remove outfit" secondary>
+                      <input type="hidden" name="operation" value="remove" />
+                      <input type="hidden" name="lookId" value={look.id} />
+                    </ActionForm>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
         )}
       </main>
     </>

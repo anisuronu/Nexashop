@@ -48,3 +48,9 @@ Sign in and choose **Checkout** from a cart with available items. Enter the reci
 The default delivery fees are BDT 60 for Dhaka district and BDT 120 elsewhere. Configure these amounts in integer poisha using `NEXASHOP_DHAKA_DELIVERY_POISHA` and `NEXASHOP_OUTSIDE_DHAKA_DELIVERY_POISHA`. For Dhaka district, enter Dhaka or ঢাকা in the district field.
 
 Use `/admin/orders` to advance fulfilment and confirm cash collection on delivery. Customers can cancel before processing. Administrators can cancel before shipment. After delivery, customers can request a partial return. Administrators can review it and record a cash refund after receiving the items. Return refunds use the purchase price of the returned items and exclude the original delivery fee. Cash collection and refunds are recorded manually.
+
+## Discover and report on products
+
+- Use `/admin/outfits` to match two categories with a rule or curate an outfit using product codes. A matching in-stock source product displays the outfit on its detail page. Customers can choose variants, add the outfit to cart together, or save it to Wishlist.
+- Use `/admin/collections` to order products by code, upload a banner and schedule publication. Dates are inclusive and use Dhaka time. Published collections appear under `/collections`.
+- Use `/admin/reports` to filter delivered sales by date or category and export the selected ranking. Units and merchandise revenue subtract returned items. The public Discover page shows best sellers and seven-day trends when eligible sales exist.
