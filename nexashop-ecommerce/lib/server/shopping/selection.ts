@@ -50,7 +50,11 @@ function activeProductExists(productId: string, session: ClientSession) {
 
 export async function cartView(identity: ShoppingIdentity | null) {
   const { cart } = await readList(identity);
-  const products = await findPublicProductsByIds([...new Set(cart.map(({ productId }) => productId))]);
+  return resolveCart(cart);
+}
+
+export async function resolveCart(cart: CartLine[], session?: ClientSession) {
+  const products = await findPublicProductsByIds([...new Set(cart.map(({ productId }) => productId))], session);
   const byId = new Map(products.map((product) => [product.id, product]));
 
   const lines = cart.map((line) => {

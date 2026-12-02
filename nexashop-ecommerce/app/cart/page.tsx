@@ -67,7 +67,10 @@ export default async function CartPage() {
               <h2 className="text-lg font-semibold">Cart subtotal</h2>
               <p className="mt-3 text-3xl font-semibold text-[#e1ed9d]">{money(subtotal)}</p>
               {hasUnavailable && <p className="mt-3 text-sm text-[#d3d7c7]">Subtotal includes items available in the requested quantities.</p>}
-              <Link href="/products" className="mt-6 inline-flex font-semibold text-[#e1ed9d] underline">Continue shopping</Link>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                {!hasUnavailable && <Link href="/checkout" className={buttonClass}>Checkout</Link>}
+                <Link href="/products" className="font-semibold text-[#e1ed9d] underline">Continue shopping</Link>
+              </div>
             </aside>
           </div>
         )}

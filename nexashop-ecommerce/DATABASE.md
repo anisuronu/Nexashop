@@ -9,3 +9,7 @@ The catalogue stores top-level categories and one level of subcategories. Produc
 Inventory writes update the selected variant and insert an audit record in the same transaction. Each record captures the actor, SKU, delta, resulting balance, reason and timestamp. Stock starts at zero. A product version check stops a stale edit from overwriting a newer stock adjustment.
 
 The `shoppinglists` collection stores a wishlist of product IDs and cart lines with product ID, SKU and quantity. Each list has one unique owner. Account lists use the account ID. Guest lists use a hash of a random HttpOnly cookie and have a 30-day inactivity expiry. Guest-to-account merges are transactional. Cart prices and availability come from the current catalogue.
+
+Each order stores an account ID, order number, checkout request key, delivery details and immutable purchase prices, quantities and SKU details. The `accountId` and `requestKey` index makes checkout retries idempotent. Fulfilment, payment and return statuses are recorded separately. The tracking history records status changes and return reviews.
+
+Order placement reduces sellable inventory and writes one movement per SKU in the same transaction that creates the order and clears the cart. Cancellation restores the reserved quantities. An approved return restores only the returned quantities and records the confirmed refund in poisha.

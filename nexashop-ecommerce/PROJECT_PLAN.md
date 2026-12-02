@@ -8,8 +8,8 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 | 0B · Development database | Approved | The readiness endpoint returns HTTP 200. Transaction commit and rollback passed locally. |
 | 1A · Accounts and admin access | Approved | Customer signup and login, server-side admin permissions and logout. |
 | 1B · Catalogue and inventory | Approved | Create categories and products, upload photos, and track stock by variant. |
-| 2A · Browse and cart | Ready for review | Search the shop, filter available variants, save products, and update quantities in a guest or account cart. |
-| 2B · Orders and COD | Pending | Place and track an order, validate server pricing and stock, and manage fulfilment, returns and cancellations in admin. |
+| 2A · Browse and cart | Approved | Search, filter variants, save products and manage guest and account carts. |
+| 2B · Orders and COD | Ready for review | Place and track a COD order, verify stock reservation, and manage fulfilment, cancellation and partial returns. |
 | 3 · Smart shopping and reporting | Pending | Use outfit rules, saved looks, real sales reports, related purchases, collections, coupons, bundles and budget combinations. |
 | 4 · Advanced discovery | Pending | Validate visual search, personalization and the fashion assistant against the live catalogue. |
 | 5 · Retention enhancements | Pending | Review size suggestions, alerts, photo reviews, loyalty, referrals, cart suggestions and try-on separately. |

@@ -71,9 +71,9 @@ export async function readList(identity: ShoppingIdentity | null) {
   return (await loadLists(store, identity)).list;
 }
 
-export async function changeList(
+export async function changeList<T>(
   identity: ShoppingIdentity,
-  update: (list: ShoppingList, session: ClientSession) => Promise<void>,
+  update: (list: ShoppingList, session: ClientSession) => Promise<T>,
 ) {
   const { connection, store } = await getStore();
   await ensureIndexes(store);
@@ -81,9 +81,9 @@ export async function changeList(
   // First writes in two tabs can race to insert the same owner document.
   for (let attempt = 0; ; attempt++) {
     try {
-      await connection.transaction(async (session) => {
+      return await connection.transaction(async (session) => {
         const { list, guest } = await loadLists(store, identity, session);
-        await update(list, session);
+        const result = await update(list, session);
         await store.updateOne(
           { owner: identity.owner },
           {
@@ -93,8 +93,8 @@ export async function changeList(
           { upsert: true, session },
         );
         if (guest) await store.deleteOne({ _id: guest._id }, { session });
+        return result;
       });
-      return;
     } catch (error) {
       if (attempt >= 2 || !(error instanceof mongoose.mongo.MongoServerError)
         || error.code !== 11000 || error.keyPattern?.owner !== 1) throw error;

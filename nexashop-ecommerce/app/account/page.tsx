@@ -27,6 +27,7 @@ export default async function AccountPage() {
         <div className="mt-6 flex flex-wrap items-start gap-4">
           {user.role === "admin" && <Link href="/admin" className="rounded-full bg-[#e1ed9d] px-5 py-2.5 font-semibold text-[#20271c]">Open admin</Link>}
           <Link href="/wishlist" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">Wishlist</Link>
+          <Link href="/orders" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">My orders</Link>
           <SignOut />
         </div>
       </main>

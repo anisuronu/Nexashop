@@ -10,3 +10,5 @@
 - Added a public catalogue with category filters and product detail pages.
 - Added catalogue search, variant filters, price sorting and a catalogue-backed home page.
 - Added guest and account wishlists and carts, with sign-in merging and server-side price and stock checks.
+- Added cash-on-delivery checkout, idempotent orders, stock reservation and customer tracking.
+- Added admin fulfilment, cancellation, partial returns, manual cash confirmation and refund records.

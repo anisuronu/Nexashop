@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { type ClientSession } from "mongoose";
 import sharp from "sharp";
 import type { z } from "zod";
 import { connectDatabase } from "../database";
@@ -104,30 +104,38 @@ export async function saveProduct(input: ProductInput, images: Buffer[]) {
 export async function adjustStock(input: z.output<typeof stockInput>, actorId: string) {
   const connection = await connectDatabase();
   await Promise.all([Product.init(), InventoryMovement.init()]);
+  await connection.transaction((session) => adjustStockInSession(input, actorId, session));
+}
 
-  await connection.transaction(async (session) => {
-    const product = await Product.findOneAndUpdate({
-      _id: input.productId,
-      variants: { $elemMatch: {
-        sku: input.sku,
-        stock: { $gte: Math.max(0, -input.delta), $lte: 1_000_000 - Math.max(0, input.delta) },
-      } },
-    }, {
-      $inc: { "variants.$.stock": input.delta, __v: 1 },
-    }, { returnDocument: "after", session });
-
-    const variant = product?.variants.find((item) => item.sku === input.sku);
-    if (!variant) throw new CatalogueError("Variant not found, or the change would put stock outside the allowed range.");
-
-    await InventoryMovement.create([{
-      productId: new mongoose.Types.ObjectId(input.productId),
+export async function adjustStockInSession(
+  input: z.output<typeof stockInput>,
+  actorId: string,
+  session: ClientSession,
+  requireActive = false,
+) {
+  const product = await Product.findOneAndUpdate({
+    _id: input.productId,
+    ...(requireActive ? { status: "active" as const } : {}),
+    variants: { $elemMatch: {
       sku: input.sku,
-      delta: input.delta,
-      stockAfter: variant.stock,
-      reason: input.reason,
-      actorId,
-    }], { session });
-  });
+      ...(requireActive ? { archived: false } : {}),
+      stock: { $gte: Math.max(0, -input.delta), $lte: 1_000_000 - Math.max(0, input.delta) },
+    } },
+  }, {
+    $inc: { "variants.$.stock": input.delta, __v: 1 },
+  }, { returnDocument: "after", session });
+
+  const variant = product?.variants.find((item) => item.sku === input.sku);
+  if (!variant) throw new CatalogueError("Variant not found, or the change would put stock outside the allowed range.");
+
+  await InventoryMovement.create([{
+    productId: new mongoose.Types.ObjectId(input.productId),
+    sku: input.sku,
+    delta: input.delta,
+    stockAfter: variant.stock,
+    reason: input.reason,
+    actorId,
+  }], { session });
 }
 
 export function catalogueErrorMessage(error: unknown) {

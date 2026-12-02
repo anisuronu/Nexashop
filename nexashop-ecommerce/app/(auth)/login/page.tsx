@@ -8,7 +8,7 @@ export default async function LoginPage({ searchParams }: {
   searchParams: Promise<{ next?: string | string[]; registered?: string }>;
 }) {
   const { next, registered } = await searchParams;
-  const destination = next === "/admin" ? "/admin" : "/account";
+  const destination = next === "/admin" || next === "/checkout" || next === "/orders" ? next : "/account";
 
   return (
     <>

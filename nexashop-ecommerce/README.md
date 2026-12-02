@@ -39,4 +39,12 @@ Set `BETTER_AUTH_URL` to the HTTPS origin for a hosted environment and use a sep
 
 ## Shopping preview
 
-Search or filter under `/products`. Open an active product to choose an in-stock size and colour or save it to `/wishlist`. Open `/cart` to change quantities and see the current subtotal. Signing in merges a guest list into the account. Checkout and stock reservations arrive in Phase 2B.
+Search or filter under `/products`. Open an active product to choose an in-stock size and colour or save it to `/wishlist`. Open `/cart` to change quantities and see the current subtotal. Signing in merges a guest list into the account.
+
+## Local COD checkout
+
+Sign in and choose **Checkout** from a cart with available items. Enter the recipient and delivery address, review the total and place the order. `/orders` shows the account's orders and fulfilment history.
+
+The default delivery fees are BDT 60 for Dhaka district and BDT 120 elsewhere. Configure these amounts in integer poisha using `NEXASHOP_DHAKA_DELIVERY_POISHA` and `NEXASHOP_OUTSIDE_DHAKA_DELIVERY_POISHA`. For Dhaka district, enter Dhaka or ঢাকা in the district field.
+
+Use `/admin/orders` to advance fulfilment and confirm cash collection on delivery. Customers can cancel before processing. Administrators can cancel before shipment. After delivery, customers can request a partial return. Administrators can review it and record a cash refund after receiving the items. Return refunds use the purchase price of the returned items and exclude the original delivery fee. Cash collection and refunds are recorded manually.

@@ -1,4 +1,4 @@
-import { Types, type PipelineStage } from "mongoose";
+import { Types, type ClientSession, type PipelineStage } from "mongoose";
 import { cache } from "react";
 import type { CatalogueProduct } from "../../catalogue";
 import type { CatalogueFilters } from "../../storefront-filters";
@@ -64,10 +64,10 @@ export async function listProducts(page: number) {
   return { products: rows.slice(0, cataloguePageSize).map(serializeProduct), hasNext: rows.length > cataloguePageSize };
 }
 
-export async function findPublicProductsByIds(ids: string[]) {
+export async function findPublicProductsByIds(ids: string[], session?: ClientSession) {
   if (ids.length === 0) return [];
   await connectDatabase();
-  const products = await Product.find({ _id: { $in: ids }, status: "active" }).lean();
+  const products = await Product.find({ _id: { $in: ids }, status: "active" }).session(session ?? null).lean();
   return products.map(serializeProduct);
 }
 
