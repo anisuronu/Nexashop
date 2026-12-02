@@ -66,3 +66,10 @@ Use `/admin/orders` to advance fulfilment and confirm cash collection on deliver
 - Open `/visual-search` and submit a JPEG, PNG or WebP photo up to 1.5 MB. The local visual matcher compares colour distribution, spatial layout and coarse texture with stored product photos. Results are approximate and drawn from in-stock products.
 - Open `/recommendations` and sign in to enable personalization. Choose favourite categories and optionally include your wishlist and retained delivered purchases. Turning personalization off clears those settings.
 - Open `/assistant` for catalogue, budget, collection or photo-search questions. Use **Ask about this item** on a product page for outfit questions. The assistant uses local rules and store queries. It needs no external API key.
+
+## Shopping retention
+
+- Enter garment chest or waist circumference in centimetres for each measured variant in Admin Products. **Find your size** compares those measurements with the customer's body measurements and fit preference, then suggests an available variant.
+- Sign in to watch a product's price from its detail page or wishlist. Use the product page to watch a sold-out SKU. Updates appear in `/alerts` for the subscribing account.
+- Customers with a retained item from a delivered order can send a star rating, review and an optional photo. Use `/admin/reviews` to approve or reject pending submissions. Edited reviews return to moderation.
+- The cart suggests available outfit matches and products bought together with its items.

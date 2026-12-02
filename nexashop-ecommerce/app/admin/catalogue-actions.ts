@@ -56,6 +56,8 @@ export async function updateProduct(_: CatalogueActionState, form: FormData): Pr
     size: field(form, "size-" + key),
     color: field(form, "color-" + key),
     archived: field(form, "archived-" + key) === "on",
+    chestCm: field(form, "chestCm-" + key),
+    waistCm: field(form, "waistCm-" + key),
   }));
   const parsed = productInput.safeParse({
     id: field(form, "id"),

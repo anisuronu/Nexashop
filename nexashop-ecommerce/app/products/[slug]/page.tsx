@@ -10,6 +10,9 @@ import { ProductPhoto } from "../product-image";
 import { PurchaseOptions } from "../purchase-options";
 import { LookOptions } from "../look-options";
 import { ProductGrid } from "../product-grid";
+import { getCurrentUser } from "../../../lib/server/session";
+import { ProductReviews } from "../product-reviews";
+import { ProductAlerts, SizeGuide } from "../size-and-watch";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const product = await findPublicProduct((await params).slug);
   if (!product) notFound();
-  const [look, related] = await Promise.all([matchingOutfit(product), relatedPurchases(product.id)]);
+  const [look, related, user] = await Promise.all([matchingOutfit(product), relatedPurchases(product.id), getCurrentUser()]);
   const availableVariants = product.variants.filter((variant) => !variant.archived);
   const attributes = Object.entries(attributeLabels).filter(([key]) => !["tags", "seoTitle", "seoDescription"].includes(key));
 
@@ -52,6 +55,8 @@ export default async function ProductPage({ params }: Props) {
             </p>
             {product.description && <p className="mt-5 whitespace-pre-line break-words text-[#d3d7c7]">{product.description}</p>}
             <PurchaseOptions product={product} />
+            <SizeGuide product={product} />
+            <ProductAlerts product={product} signedIn={Boolean(user)} />
             <Link href={"/assistant?product=" + encodeURIComponent(product.slug)} className="mt-4 inline-flex text-sm font-semibold text-[#e1ed9d] underline">Ask about this item</Link>
             <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
               {attributes.map(([key, label]) => {
@@ -86,6 +91,7 @@ export default async function ProductPage({ params }: Props) {
             <ProductGrid products={products} />
           </section>
         ))}
+        <ProductReviews productId={product.id} accountId={user?.id} />
       </main>
     </>
   );

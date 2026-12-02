@@ -29,6 +29,7 @@ export default async function AccountPage() {
           <Link href="/wishlist" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">Wishlist</Link>
           <Link href="/orders" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">My orders</Link>
           <Link href="/recommendations" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">For you</Link>
+          <Link href="/alerts" className="rounded-full border border-white/35 px-5 py-2.5 font-semibold hover:bg-white/10">Shopping alerts</Link>
           <SignOut />
         </div>
       </main>

@@ -5,6 +5,8 @@ import { maxLineQuantity } from "../../lib/shopping";
 import { shoppingIdentity } from "../../lib/server/shopping/identity";
 import { readList } from "../../lib/server/shopping/store";
 import { priceCart } from "../../lib/server/orders/quote";
+import { cartSuggestions } from "../../lib/server/retention/cart-suggestions";
+import { ProductGrid } from "../products/product-grid";
 import { setCartCoupon } from "../promotion-actions";
 import { ActionForm } from "../components/action-form";
 import { buttonClass, fieldClass } from "../components/form-styles";
@@ -17,6 +19,7 @@ export const metadata: Metadata = { title: "Shopping cart · Nexashop" };
 export default async function CartPage() {
   const { cart, couponCode } = await readList(await shoppingIdentity());
   const { lines, subtotal, discount, total, couponMessage } = await priceCart(cart, couponCode);
+  const suggestions = await cartSuggestions(lines.flatMap((line) => line.product && line.available ? [line.product] : []));
   const hasUnavailable = lines.some((line) => !line.available);
 
   return (
@@ -91,6 +94,10 @@ export default async function CartPage() {
             </aside>
           </div>
         )}
+        {suggestions.length > 0 && <section className="mt-10" aria-labelledby="cart-suggestions">
+          <h2 id="cart-suggestions" className="mb-5 font-serif text-3xl">Goes with your cart</h2>
+          <ProductGrid products={suggestions} />
+        </section>}
       </main>
     </>
   );

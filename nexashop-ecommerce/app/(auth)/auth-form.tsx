@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { authClient } from "../../lib/auth-client";
 import { mergeGuestShopping } from "../shopping-actions";
 
-type AuthFormProps = { mode: "register" } | { mode: "login"; destination: "/account" | "/admin" | "/checkout" | "/orders" | "/recommendations" };
+type AuthFormProps = { mode: "register" } | { mode: "login"; destination: "/account" | "/admin" | "/checkout" | "/orders" | "/recommendations" | "/alerts" };
 
 const inputClass = "mt-2 w-full rounded-xl border border-white/25 bg-[#192017] px-4 py-3 text-base";
 

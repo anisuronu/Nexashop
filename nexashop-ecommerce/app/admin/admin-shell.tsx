@@ -11,6 +11,7 @@ const navigation = [
   { name: "Outfits", href: "/admin/outfits" },
   { name: "Sales reports", href: "/admin/reports" },
   { name: "Promotions", href: "/admin/promotions" },
+  { name: "Reviews", href: "/admin/reviews" },
 ] as const;
 
 export function AdminShell({ section, children }: { section: typeof navigation[number]["name"]; children: ReactNode }) {

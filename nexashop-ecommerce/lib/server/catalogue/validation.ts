@@ -41,6 +41,8 @@ export const productInput = z.object({
     size: shortText,
     color: shortText,
     archived: z.boolean(),
+    chestCm: z.string().transform((value) => value.trim() ? Number(value) : null).pipe(z.number().min(20).max(400).nullable()),
+    waistCm: z.string().transform((value) => value.trim() ? Number(value) : null).pipe(z.number().min(20).max(400).nullable()),
   })).min(1, "Add at least one variant.").max(30),
 }).superRefine((value, context) => {
   if (value.salePrice !== null && value.salePrice >= value.price) {

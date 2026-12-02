@@ -26,7 +26,7 @@ export function serializeProduct(product: ProductDocument & { _id: Types.ObjectI
     price: product.price,
     salePrice: product.salePrice ?? null,
     imageIds: product.imageIds.map(String),
-    variants: product.variants.map(({ sku, size, color, stock, archived }) => ({ sku, size, color, stock, archived })),
+    variants: product.variants.map(({ sku, size, color, stock, archived, chestCm, waistCm }) => ({ sku, size, color, stock, archived, chestCm, waistCm })),
     attributes: Object.fromEntries(
       product.attributes instanceof Map ? product.attributes : Object.entries(product.attributes ?? {}),
     ),

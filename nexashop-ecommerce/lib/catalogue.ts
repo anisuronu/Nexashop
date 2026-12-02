@@ -21,6 +21,8 @@ export type ProductVariant = {
   color: string;
   stock: number;
   archived: boolean;
+  chestCm?: number | null;
+  waistCm?: number | null;
 };
 
 export type CatalogueProduct = {

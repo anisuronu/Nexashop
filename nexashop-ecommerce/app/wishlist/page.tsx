@@ -9,11 +9,14 @@ import { SiteHeader } from "../components/site-header";
 import { ProductCard } from "../products/product-grid";
 import { LookOptions } from "../products/look-options";
 import { changeSavedLook, changeWishlist } from "../shopping-actions";
+import { getCurrentUser } from "../../lib/server/session";
+import { PriceWatch } from "../products/size-and-watch";
 
 export const metadata: Metadata = { title: "Wishlist · Nexashop" };
 
 export default async function WishlistPage() {
   const { saved, looks } = await wishlistView(await shoppingIdentity());
+  const user = await getCurrentUser();
 
   return (
     <>
@@ -30,6 +33,7 @@ export default async function WishlistPage() {
             {saved.map(({ product, productId }) => (
               <li key={productId} className="min-w-0 space-y-3">
                 {product ? <ProductCard product={product} /> : <p className="rounded-xl border border-white/15 p-4 text-sm">Unavailable product</p>}
+                {product && user && <PriceWatch productId={product.id} />}
                 <ActionForm action={changeWishlist} label="Remove" secondary>
                   <input type="hidden" name="operation" value="remove" />
                   <input type="hidden" name="productId" value={productId} />

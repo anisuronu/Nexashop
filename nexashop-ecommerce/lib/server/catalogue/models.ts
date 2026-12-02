@@ -17,6 +17,8 @@ const variantSchema = new Schema({
   color: { type: String, required: true },
   stock: { type: Number, required: true, default: 0 },
   archived: { type: Boolean, required: true, default: false },
+  chestCm: { type: Number, default: null },
+  waistCm: { type: Number, default: null },
 }, { _id: false });
 
 const productSchema = new Schema({

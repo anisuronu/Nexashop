@@ -16,3 +16,4 @@
 - Added scheduled collections with banner uploads, organic sales rankings, related purchases and an admin CSV report.
 - Added scheduled coupons, bundle offers, a budget planner and promotion-aware checkout, returns and reporting.
 - Added local visual product search, opt-in recommendations and a catalogue-backed shopping assistant.
+- Added measured size suggestions, in-app shopping alerts, moderated verified photo reviews and cart recommendations.

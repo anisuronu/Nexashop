@@ -2,6 +2,8 @@ import mongoose, { type ClientSession } from "mongoose";
 import sharp from "sharp";
 import type { z } from "zod";
 import { imageFeatures, visualVersion } from "../advanced/visual-features";
+import { recordChanges, type CatalogueChange } from "../retention/alerts";
+import { CatalogueAlert } from "../retention/models";
 import { connectDatabase } from "../database";
 import { Category, InventoryMovement, Product, ProductImage } from "./models";
 import { categoryInput, productInput, stockInput } from "./validation";
@@ -49,7 +51,7 @@ export async function normalizeProductImages(files: File[]) {
 
 export async function saveProduct(input: ProductInput, images: Buffer[]) {
   const connection = await connectDatabase();
-  await Promise.all([Product.init(), ProductImage.init(), Category.init()]);
+  await Promise.all([Product.init(), ProductImage.init(), Category.init(), CatalogueAlert.init()]);
   const indexedImages = await Promise.all(images.map(async (data) => ({
     data, visualVersion, visualFeatures: await imageFeatures(data),
   })));
@@ -66,6 +68,9 @@ export async function saveProduct(input: ProductInput, images: Buffer[]) {
     }
 
     const currentVariants = new Map(product.variants.map((variant) => [variant.sku, variant.stock]));
+    const previousPrice = product.status === "active" ? product.salePrice ?? product.price : null;
+    const previousAvailable = new Set(product.status === "active"
+      ? product.variants.filter(({ stock, archived }) => stock > 0 && !archived).map(({ sku }) => sku) : []);
     if ([...currentVariants.keys()].some((sku) => !input.variants.some((variant) => variant.sku === sku))) {
       throw new CatalogueError("Existing SKUs stay with the product. Archive a variant to stop offering it.");
     }
@@ -97,6 +102,17 @@ export async function saveProduct(input: ProductInput, images: Buffer[]) {
       variants: input.variants.map((variant) => ({ ...variant, stock: currentVariants.get(variant.sku) ?? 0 })),
     });
     await product.save({ session });
+    if (input.id && product.status === "active") {
+      const changes: CatalogueChange[] = [];
+      const price = product.salePrice ?? product.price;
+      if (previousPrice !== null && price < previousPrice) changes.push({ kind: "price", sku: "", before: previousPrice, after: price });
+      for (const variant of product.variants) {
+        if (!variant.archived && variant.stock > 0 && !previousAvailable.has(variant.sku)) {
+          changes.push({ kind: "stock", sku: variant.sku, before: 0, after: variant.stock });
+        }
+      }
+      await recordChanges(product._id, changes, session);
+    }
 
     if (removedImages.length > 0) {
       await ProductImage.deleteMany({ _id: { $in: removedImages } }).session(session);
@@ -107,7 +123,7 @@ export async function saveProduct(input: ProductInput, images: Buffer[]) {
 
 export async function adjustStock(input: z.output<typeof stockInput>, actorId: string) {
   const connection = await connectDatabase();
-  await Promise.all([Product.init(), InventoryMovement.init()]);
+  await Promise.all([Product.init(), InventoryMovement.init(), CatalogueAlert.init()]);
   await connection.transaction((session) => adjustStockInSession(input, actorId, session));
 }
 
@@ -130,7 +146,10 @@ export async function adjustStockInSession(
   }, { returnDocument: "after", session });
 
   const variant = product?.variants.find((item) => item.sku === input.sku);
-  if (!variant) throw new CatalogueError("Variant not found, or the change would put stock outside the allowed range.");
+  if (!product || !variant) throw new CatalogueError("Variant not found, or the change would put stock outside the allowed range.");
+  if (product.status === "active" && !variant.archived && variant.stock > 0 && variant.stock - input.delta <= 0) {
+    await recordChanges(product._id, [{ kind: "stock", sku: input.sku, before: 0, after: variant.stock }], session);
+  }
 
   await InventoryMovement.create([{
     productId: new mongoose.Types.ObjectId(input.productId),

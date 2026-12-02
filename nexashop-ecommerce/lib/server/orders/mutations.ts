@@ -12,6 +12,7 @@ import type { CheckoutInput, ResolveReturnInput, ReturnInput } from "./validatio
 import { allocatedRefund } from "../../promotions";
 import { Coupon } from "../promotions/models";
 import { consumeCoupon, releaseCoupon } from "../promotions/queries";
+import { CatalogueAlert } from "../retention/models";
 
 export class OrderError extends Error {}
 
@@ -19,7 +20,7 @@ type Actor = { id: string; admin: boolean };
 
 async function prepareOrderWrites() {
   const connection = await connectDatabase();
-  await Promise.all([Order.init(), Product.init(), InventoryMovement.init(), Coupon.init()]);
+  await Promise.all([Order.init(), Product.init(), InventoryMovement.init(), Coupon.init(), CatalogueAlert.init()]);
   return connection;
 }
 

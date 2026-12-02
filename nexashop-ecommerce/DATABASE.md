@@ -21,3 +21,7 @@ Sales reports read delivered orders and their historical purchase prices. They s
 Coupons store scheduled validity, minimum merchandise subtotal and a transactional redemption count. Bundles store recipe quantities or product/category eligibility and per-order limits. New orders snapshot the selected promotion and each line's net payment amount. Returns refund the corresponding cumulative portion of that net amount in integer poisha. Older items fall back to the original unit price.
 
 Product images store versioned numeric visual features. Older images are indexed when first encountered in a visual search. Reference uploads are processed for the request and discarded. Recommendation preferences are keyed by account and only enable history signals when selected by the account owner.
+
+Variant chest and waist measurements are optional garment circumferences. Price-drop and restock events are committed with catalogue and stock writes. Account-specific watches record their start and read times, and display matching events from the start of the watch.
+
+Reviews are unique per account and product. They store moderation status and an optional image reference. Public reads show approved submissions, without account identifiers. Pending or rejected review photos are private to the author and administrators.

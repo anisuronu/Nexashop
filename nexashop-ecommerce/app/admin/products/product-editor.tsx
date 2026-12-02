@@ -91,6 +91,8 @@ export function ProductEditor({ product, categories }: { product?: CatalogueProd
             </label>
             <label>Size<input name={"size-" + key} required maxLength={100} defaultValue={variant?.size} className={fieldClass} /></label>
             <label>Colour<input name={"color-" + key} required maxLength={100} defaultValue={variant?.color} className={fieldClass} /></label>
+            <label>Garment chest (cm)<input name={"chestCm-" + key} type="number" min={20} max={400} step="any" defaultValue={variant?.chestCm ?? ""} className={fieldClass} /></label>
+            <label>Garment waist (cm)<input name={"waistCm-" + key} type="number" min={20} max={400} step="any" defaultValue={variant?.waistCm ?? ""} className={fieldClass} /></label>
             {variant ? (
               <label className="text-sm sm:col-span-3">
                 <input type="checkbox" name={"archived-" + key} defaultChecked={variant.archived} /> Archive variant
