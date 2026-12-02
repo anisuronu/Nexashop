@@ -4,6 +4,8 @@ Business endpoints use the `/api/v1` prefix.
 
 `GET /api/v1/health/database` is available in development. It returns HTTP 200 with `{"status":"ready"}` for a reachable replica set, or HTTP 503 when the database is unavailable or requires replica-set configuration.
 
+`GET /api/v1/health/ready` is the hosting readiness probe. It reports HTTP 200 when Next.js reaches a writable MongoDB replica set. It returns HTTP 503 with a generic status during a database failure, and responses are uncached.
+
 The Better Auth handler is mounted at `/api/v1/auth`. The account screens use `POST /sign-up/email`, `POST /sign-in/email` and `POST /sign-out` under that prefix. `GET /get-session` reads the session associated with the request cookie. Requests to protected pages are checked on the server.
 
 `GET /api/v1/product-images/:id` streams a normalized WebP. Active product images are public. An administrator session is required for draft and archived product images. Category edits, product edits and inventory adjustments use authenticated Server Actions.

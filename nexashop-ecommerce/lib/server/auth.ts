@@ -2,9 +2,10 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 import { authBasePath } from "../auth-config.ts";
 import { connectDatabase } from "./database.ts";
+import { configuredAuthUrl } from "./site-url.ts";
 
 async function createAuth() {
-  const baseURL = process.env.BETTER_AUTH_URL;
+  const baseURL = configuredAuthUrl();
   const secret = process.env.BETTER_AUTH_SECRET;
   const development = process.env.NODE_ENV === "development";
 

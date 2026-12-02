@@ -19,4 +19,4 @@ The [adapted project guide](smart_fashion_commerce_project_guide.md) defines the
 
 Online payment integration follows provider and merchant-account selection. COD is the first end-to-end payment path.
 
-Hosted release still needs a hosting target, public HTTPS origin, production database and backup settings, and a smoke test on that environment.
+The Render Blueprint is ready for a hosted release. Provisioning the web service and the production MongoDB replica set, preparing the initial catalogue, and running the hosted smoke test are pending.

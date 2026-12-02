@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test:launch": "node --env-file=.env.local scripts/launch-smoke.mjs",
     "db:dev": "node scripts/dev-db.mjs",
-    "admin:create": "node --env-file=.env.local --env-file-if-exists=.env.admin.local scripts/create-admin.ts"
+    "admin:create": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.admin.local scripts/create-admin.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.29",

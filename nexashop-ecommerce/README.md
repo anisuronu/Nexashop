@@ -93,3 +93,10 @@ With the local replica set running, use `npm run lint`, `npm run typecheck`, `np
 4. When the public site is ready for indexing, set `NEXASHOP_SITE_URL` to its HTTPS origin at build and runtime. Verify `/robots.txt`, `/sitemap.xml` and a product's canonical URL on that domain. Preview environments block indexing by default.
 
 Hosted checkout currently uses cash on delivery. Online payments require a provider and merchant account before integration and testing.
+
+### Render and MongoDB Atlas
+
+The [Render Blueprint](render.yaml) defines a Node.js 24 Web Service in Singapore on the paid Starter plan. When connecting the GitHub repository to a Render Blueprint, choose `nexashop-ecommerce/render.yaml` as the Blueprint path. Render generates `BETTER_AUTH_SECRET` and uses the assigned HTTPS URL for authentication unless you set `BETTER_AUTH_URL`. The service deploys the reviewed `main` commit when deployed manually. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code)
+
+- Provision an Atlas replica set with backups. Use the closest supported Atlas region to the Render service. Restrict the app user to `readWrite` on the production database, and allow Atlas connections from the Render service's outbound ranges. Set the MongoDB URI, including the database name, through Render's secret settings. [Render outbound IPs](https://render.com/docs/outbound-ip-addresses) · [Atlas IP access lists](https://www.mongodb.com/docs/atlas/security/ip-access-list/)
+- Check `/api/v1/health/ready` after deployment. Run `npm run admin:create` in an authorized terminal with temporary environment variables for the owner account. Set a fresh password and pass it to the owner securely. Publish the launch catalogue from Admin, then verify the hosted checkout.

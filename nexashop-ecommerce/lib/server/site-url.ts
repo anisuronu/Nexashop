@@ -1,5 +1,9 @@
+export function configuredAuthUrl() {
+  return process.env.BETTER_AUTH_URL || process.env.RENDER_EXTERNAL_URL;
+}
+
 export function siteOrigin() {
-  const value = process.env.NEXASHOP_SITE_URL || process.env.BETTER_AUTH_URL || "http://127.0.0.1:3000";
+  const value = process.env.NEXASHOP_SITE_URL || configuredAuthUrl() || "http://127.0.0.1:3000";
   const url = new URL(value);
 
   if (!["http:", "https:"].includes(url.protocol) || url.href !== url.origin + "/") {

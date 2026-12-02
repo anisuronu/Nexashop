@@ -258,7 +258,8 @@ try {
       ...process.env,
       NODE_ENV: "production",
       MONGODB_URI: fixtureUrl.href,
-      BETTER_AUTH_URL: origin,
+      BETTER_AUTH_URL: "",
+      RENDER_EXTERNAL_URL: origin,
       BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
       NEXASHOP_SITE_URL: publicOrigin,
       NEXASHOP_DHAKA_DELIVERY_POISHA: String(deliveryFee),
@@ -271,9 +272,9 @@ try {
   const deadline = Date.now() + 20000;
   let ready = false;
   while (!ready && Date.now() < deadline && server.exitCode === null) {
-    ready = await request("/robots.txt").then(async (response) => {
-      await response.text();
-      return response.ok;
+    ready = await request("/api/v1/health/ready").then(async (response) => {
+      const result = await response.json();
+      return response.ok && result.status === "ready" && response.headers.get("cache-control") === "no-store";
     }).catch(() => false);
     if (!ready) await setTimeout(250);
   }
